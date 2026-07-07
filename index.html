@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub en équipe — Le guide complet pour collaborer avec des seniors</title>
+<style>
+  :root{
+    --night:#0b1026; --night2:#141a3a; --indigo:#6366f1; --indigo-d:#4338ca;
+    --indigo-l:#c7d2fe; --ink:#1e293b; --body:#334155; --muted:#64748b;
+    --line:#e2e8f0; --bg:#ffffff; --soft:#f8fafc;
+    --green:#16a34a; --green-bg:#f0fdf4; --green-bd:#bbf7d0;
+    --amber:#d97706; --amber-bg:#fffbeb; --amber-bd:#fde68a;
+    --red:#dc2626; --red-bg:#fef2f2; --red-bd:#fecaca;
+    --blue:#2563eb; --blue-bg:#eff6ff; --blue-bd:#bfdbfe;
+    --purple:#7c3aed; --purple-bg:#faf5ff; --purple-bd:#e9d5ff;
+    --code-bg:#0f172a; --code-bar:#0b1220;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--soft); color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px}
+  a{color:var(--indigo-d); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{
+    font-family:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    font-size:.86em; background:#eef2ff; color:var(--indigo-d);
+    padding:.12em .4em; border-radius:5px; font-weight:600;
+  }
+  .cover{
+    background:linear-gradient(150deg,var(--night) 0%,var(--night2) 55%,#1e1b4b 100%);
+    color:#fff; padding:96px 22px 80px; text-align:left;
+  }
+  .cover-inner{max-width:var(--maxw); margin:0 auto}
+  .badge{
+    display:inline-block; border:1px solid rgba(199,210,254,.45);
+    color:var(--indigo-l); font-size:12px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; padding:7px 16px; border-radius:30px; margin-bottom:30px;
+  }
+  .eyebrow{color:#94a3b8; letter-spacing:4px; text-transform:uppercase; font-size:13px; margin-bottom:18px}
+  .cover h1{
+    font-size:62px; line-height:1.04; margin:0 0 26px; font-weight:800; letter-spacing:-1.5px; color:#fff;
+  }
+  .cover h1 .z{color:var(--indigo)}
+  .cover .rule{border:none; height:3px; width:90px;
+    background:linear-gradient(90deg,var(--indigo),var(--indigo-l)); margin:0 0 26px}
+  .cover .subtitle{font-size:19px; color:#cbd5e1; max-width:680px; line-height:1.6; margin:0 0 34px}
+  .cover .meta{font-size:14px; color:#94a3b8; line-height:1.9; border-top:1px solid rgba(148,163,184,.2); padding-top:22px}
+  .cover .meta strong{color:#e2e8f0}
+  .v5banner{
+    background:linear-gradient(120deg,#fffbeb,#fef3c7); border:1px solid var(--amber-bd);
+    border-left:5px solid var(--amber); border-radius:12px; padding:20px 24px; margin:34px 0 10px;
+  }
+  .v5banner .lab{font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--amber); margin-bottom:6px}
+  .v5banner p{margin:.3em 0; color:#78350f; font-size:15px}
+  .toc{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:34px 38px; margin:46px 0;
+    box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .toc h2{margin:0 0 6px; font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--indigo); border:none; padding:0}
+  .toc .sub{color:var(--muted); font-size:14px; margin:0 0 22px}
+  .toc ol{list-style:none; counter-reset:ch; padding:0; margin:0}
+  .toc > ol > li{counter-increment:ch; padding:13px 0; border-top:1px solid var(--line)}
+  .toc > ol > li:first-child{border-top:none}
+  .toc > ol > li > a{font-weight:700; color:var(--ink); font-size:17px; display:flex; align-items:baseline; gap:12px}
+  .toc > ol > li > a::before{content:counter(ch,decimal-leading-zero); color:var(--indigo); font-size:13px; font-weight:800;
+    font-family:ui-monospace,monospace; flex:0 0 auto; min-width:24px}
+  .toc > ol > li > a:hover{text-decoration:none; color:var(--indigo-d)}
+  .toc ul{list-style:none; padding:0 0 0 36px; margin:7px 0 0}
+  .toc ul li{color:var(--muted); font-size:14px; padding:2px 0}
+  .toc ul li::before{content:"·"; color:var(--indigo); margin-right:8px}
+  .chapter{padding:54px 0 8px; scroll-margin-top:18px}
+  .chapter+.chapter{border-top:1px solid var(--line)}
+  .ch-num{display:block; font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--indigo); font-weight:800; margin-bottom:10px}
+  .chapter h2.ct{font-size:33px; line-height:1.15; color:var(--night); margin:0 0 8px; font-weight:800; letter-spacing:-.6px; border:none; padding:0}
+  .ch-rule{height:3px; border:none; width:100%;
+    background:linear-gradient(90deg,var(--indigo) 0%,var(--indigo-l) 55%,transparent 100%); margin:0 0 26px}
+  .lead{font-size:18px; color:var(--ink); line-height:1.65; margin:0 0 26px}
+  h3{font-size:21px; color:var(--indigo-d); margin:34px 0 12px; font-weight:700; letter-spacing:-.3px}
+  h4{font-size:16px; color:var(--ink); margin:24px 0 10px; font-weight:700}
+  .minih{font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--indigo); font-weight:800; margin:22px 0 8px}
+  p{margin:0 0 15px}
+  ul.body,ol.body{margin:0 0 18px; padding-left:24px}
+  ul.body li,ol.body li{margin:7px 0}
+  .totop{display:inline-block; margin:18px 0 0; font-size:13px; color:var(--muted)}
+  .totop::before{content:"↑ "; color:var(--indigo)}
+  .filebar{background:var(--code-bar); color:#94a3b8; font-family:ui-monospace,monospace; font-size:12.5px;
+    padding:9px 16px; border-radius:9px 9px 0 0; border-bottom:1px solid #334155; letter-spacing:.3px; margin-top:18px}
+  .filebar+pre{margin-top:0; border-radius:0 0 9px 9px; border-left:4px solid var(--indigo)}
+  pre{background:var(--code-bg); color:#e2e8f0; padding:18px 20px; border-radius:9px; overflow-x:auto;
+    font-family:ui-monospace,"JetBrains Mono",Menlo,monospace; font-size:13.5px; line-height:1.65; margin:18px 0;
+    border:1px solid #1e293b}
+  pre code{background:none; color:inherit; padding:0; font-weight:400; font-size:inherit}
+  .kw{color:#c084fc} .fn{color:#60a5fa} .str{color:#34d399} .num{color:#fbbf24}
+  .com{color:#64748b; font-style:italic} .ty{color:#f0abfc}
+  .callout{border-radius:11px; padding:17px 20px 17px 22px; margin:22px 0; border:1px solid; border-left-width:5px}
+  .callout .label{display:block; font-size:11.5px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:6px}
+  .callout p{margin:.25em 0; font-size:15px}
+  .callout p:last-child{margin-bottom:0}
+  .note{background:var(--blue-bg); border-color:var(--blue-bd); border-left-color:var(--blue)}
+  .note .label{color:var(--blue)}
+  .tip{background:var(--green-bg); border-color:var(--green-bd); border-left-color:var(--green)}
+  .tip .label{color:var(--green)}
+  .warn{background:var(--amber-bg); border-color:var(--amber-bd); border-left-color:var(--amber)}
+  .warn .label{color:var(--amber)}
+  .danger{background:var(--red-bg); border-color:var(--red-bd); border-left-color:var(--red)}
+  .danger .label{color:var(--red)}
+  .case{background:var(--purple-bg); border-color:var(--purple-bd); border-left-color:var(--purple)}
+  .case .label{color:var(--purple)}
+  .kicker{background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:16px 0}
+  .kicker h4{margin:0 0 4px; color:var(--indigo-d)}
+  .kicker p{margin:0; font-size:15px}
+  table{width:100%; border-collapse:collapse; margin:20px 0; font-size:14.5px}
+  th{background:var(--night); color:#fff; text-align:left; padding:11px 14px; font-weight:700; font-size:13px}
+  th:first-child{border-radius:8px 0 0 0} th:last-child{border-radius:0 8px 0 0}
+  td{padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+  tr:nth-child(even) td{background:var(--soft)}
+  td code,th code{font-size:.82em}
+  .cg{color:var(--green); font-weight:700} .cb{color:var(--red); font-weight:700}
+  .stack-row{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0}
+  .tech{display:inline-block; background:#eef2ff; color:var(--indigo-d); border:1px solid var(--indigo-l);
+    border-radius:7px; padding:5px 12px; font-size:13px; font-weight:700; font-family:ui-monospace,monospace}
+  .foot{background:var(--night); color:#94a3b8; text-align:center; padding:40px 22px; margin-top:60px; font-size:14px}
+  .foot strong{color:#e2e8f0}
+  @media (max-width:640px){
+    .cover h1{font-size:42px} .cover{padding:64px 18px 56px}
+    .chapter h2.ct{font-size:26px} .toc{padding:24px}
+    pre{font-size:12.5px}
+  }
+</style></head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <span class="badge">Git · GitHub · Collaboration</span>
+    <div class="eyebrow">Cours pédagogique</div>
+    <h1>GitHub en équipe<br><span class="z">Le guide du terrain</span></h1>
+    <hr class="rule">
+    <p class="subtitle">Tout ce qu'il faut maîtriser pour rejoindre une équipe de développeurs seniors et collaborer proprement : branches, pull requests, code review, protection de <code style="background:rgba(99,102,241,.2);color:#c7d2fe">main</code>, CI avec GitHub Actions, et les réflexes qui font la différence.</p>
+    <div class="meta">
+      <strong>20 chapitres</strong> &nbsp;·&nbsp; niveau <strong>intermédiaire</strong> &nbsp;·&nbsp; à jour pour <strong>juillet 2026</strong><br>
+      <strong>GitHub</strong> · <strong>gh CLI</strong> · <strong>GitHub Actions (checkout v7)</strong> · <strong>Rulesets</strong> · <strong>Merge Queue</strong> · <strong>VS Code</strong>
+    </div>
+    <div class="v5banner">
+      <span class="lab">⚠️ À lire d'abord</span>
+      <p>Ce cours part du principe que tu connais les bases de Git en solo (<code style="background:none;color:#92400e">add</code>, <code style="background:none;color:#92400e">commit</code>, <code style="background:none;color:#92400e">push</code>). Il se concentre sur ce qui change quand on travaille <strong>à plusieurs</strong> — et notamment sur les <strong>rulesets</strong> (le successeur des branch protection rules) et <strong>actions/checkout v7</strong> (juin 2026), qui a introduit un changement de sécurité important pour les workflows CI.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" id="sommaire">
+  <h2>Sommaire</h2>
+  <p class="sub">Chaque chapitre est accessible directement par son lien.</p>
+  <ol>
+    <li><a href="#ch1">Setup : installer et configurer Git et GitHub</a>
+      <ul><li>installation par OS, fins de ligne Windows</li><li>identité et .gitconfig recommandé</li><li>compte GitHub et 2FA</li></ul></li>
+    <li><a href="#ch2">Le modèle mental : Git local, GitHub distant</a>
+      <ul><li>remote, origin, fetch vs pull</li><li>ce que GitHub ajoute par-dessus Git</li><li>SSH vs HTTPS, fine-grained tokens</li></ul></li>
+    <li><a href="#ch3">Git en solo : projets perso et freelance</a>
+      <ul><li>pourquoi Git même seul</li><li>branches ou pas, hotfix client</li><li>stash, tags et discipline minimale</li></ul></li>
+    <li><a href="#ch4">Le répertoire des commandes Git</a>
+      <ul><li>inspecter, committer, brancher, distant</li><li>les trois modes de reset</li><li>les commandes destructives à connaître</li></ul></li>
+    <li><a href="#ch5">Le dépôt professionnel</a>
+      <ul><li>fichiers de gouvernance : README, LICENSE, CONTRIBUTING</li><li>CODEOWNERS, templates d'issues et de PR</li><li>.gitignore et hygiène du repo</li></ul></li>
+    <li><a href="#ch6">Stratégies de branches</a>
+      <ul><li>GitHub Flow vs trunk-based vs Git Flow</li><li>conventions de nommage</li><li>branches courtes : pourquoi les seniors y tiennent</li></ul></li>
+    <li><a href="#ch7">L'art du commit</a>
+      <ul><li>commits atomiques, Conventional Commits</li><li>réécrire son historique local : amend, rebase -i, fixup</li><li>la frontière sacrée : local vs partagé</li></ul></li>
+    <li><a href="#ch8">La Pull Request</a>
+      <ul><li>anatomie, draft PR, description qui aide le reviewer</li><li>la taille idéale d'une PR</li><li>stacked PRs et gh-stack</li></ul></li>
+    <li><a href="#ch9">La code review</a>
+      <ul><li>donner une review utile (et bienveillante)</li><li>recevoir une review sans le prendre personnellement</li><li>suggestions, conversations, re-request</li></ul></li>
+    <li><a href="#ch10">Synchroniser et merger</a>
+      <ul><li>merge vs rebase : le vrai débat</li><li>force-with-lease</li><li>merge commit vs squash vs rebase merge</li></ul></li>
+    <li><a href="#ch11">Conflits de merge : la plongée complète</a>
+      <ul><li>lire les marqueurs, zdiff3, ours vs theirs</li><li>méthode pas à pas, lockfiles pnpm</li><li>rerere et prévention</li></ul></li>
+    <li><a href="#ch12">Protéger main : rulesets et merge queue</a>
+      <ul><li>rulesets vs branch protection rules (l'historique)</li><li>required checks, reviews, CODEOWNERS</li><li>merge queue : comment et quand</li></ul></li>
+    <li><a href="#ch13">GitHub Actions : la CI de l'équipe</a>
+      <ul><li>workflow, events, jobs, steps</li><li>pipeline Next.js/pnpm complet</li><li>merge_group et required status checks</li></ul></li>
+    <li><a href="#ch14">Actions avancées : sécurité et secrets</a>
+      <ul><li>permissions du GITHUB_TOKEN</li><li>le piège pull_request_target et checkout v7</li><li>pinning par SHA, environments</li></ul></li>
+    <li><a href="#ch15">Issues, Projects et organisation</a>
+      <ul><li>issues bien rédigées, labels, milestones</li><li>Projects : le tableau de bord de l'équipe</li><li>lier issues, PR et commits</li></ul></li>
+    <li><a href="#ch16">Releases, tags et versioning</a>
+      <ul><li>SemVer et tags annotés</li><li>GitHub Releases et changelog</li><li>Dependabot</li></ul></li>
+    <li><a href="#ch17">gh : GitHub dans le terminal</a>
+      <ul><li>le workflow quotidien en CLI</li><li>pr create, pr checkout, run watch</li><li>alias et gh api</li></ul></li>
+    <li><a href="#ch18">Git dans VS Code</a>
+      <ul><li>Source Control, diffs, Timeline</li><li>le Merge Editor à trois voies</li><li>GitLens et GitHub Pull Requests</li></ul></li>
+    <li><a href="#ch19">Survivre en équipe senior : réflexes et situations de crise</a>
+      <ul><li>l'étiquette du bon coéquipier</li><li>revert vs reset, reflog, secret commité</li><li>anti-patterns et arbre de décision</li></ul></li>
+    <li><a href="#ch20">Cheat sheets et remarques finales</a>
+      <ul><li>les 5 aide-mémoire à garder sous la main</li><li>le mot de la fin</li></ul></li>
+  </ol>
+</nav>
+
+<section class="chapter" id="ch1">
+  <span class="ch-num">Chapitre 01</span>
+  <h2 class="ct">Setup : installer et configurer Git et GitHub</h2>
+  <hr class="ch-rule">
+  <p class="lead">Une configuration Git bâclée se paie pendant des mois : mauvais nom dans les commits, fins de ligne qui polluent les diffs, éditeur qui s'ouvre au mauvais endroit. On prend vingt minutes une fois, et on n'y revient plus. Ce chapitre installe et configure ta machine comme celle d'un pro — avec les spécificités Windows en tête.</p>
+
+  <h3>Installer Git</h3>
+  <div class="filebar">terminal — installation par système</div>
+  <pre><code><span class="com"># Windows — via winget (livré avec Git Bash et le credential manager)</span>
+winget install Git.Git
+
+<span class="com"># macOS</span>
+brew install git
+
+<span class="com"># Linux (Debian/Ubuntu)</span>
+sudo apt install git
+
+<span class="com"># Vérifier — vise une version récente (2.4x+)</span>
+git --version</code></pre>
+
+  <div class="callout note">
+    <span class="label">Note — Windows</span>
+    <p>L'installeur Git for Windows pose beaucoup de questions ; les défauts sont bons. Deux choix à surveiller : l'éditeur par défaut (choisis <strong>VS Code</strong>) et la gestion des fins de ligne (« Checkout Windows-style, commit Unix-style », qui correspond à <code>core.autocrlf=true</code> — on y revient juste en dessous).</p>
+  </div>
+
+  <h3>La carte d'identité : nom et email</h3>
+  <p>Chaque commit embarque ton nom et ton email — pour toujours, dans l'historique de tous les projets où tu contribues. C'est LA première config à faire :</p>
+
+  <div class="filebar">terminal</div>
+  <pre><code>git config --global user.name <span class="str">"Zizou"</span>
+git config --global user.email <span class="str">"zizou@exemple.tn"</span></code></pre>
+
+  <div class="callout tip">
+    <span class="label">Astuce — email privé</span>
+    <p>Si tu ne veux pas exposer ton email personnel dans les dépôts publics, GitHub fournit une adresse noreply (Settings → Emails → « Keep my email addresses private ») du type <code>1234567+zizou@users.noreply.github.com</code>. Utilise-la comme <code>user.email</code> : tes commits te seront attribués sans révéler ta vraie adresse.</p>
+  </div>
+
+  <h3>La configuration recommandée</h3>
+  <p>Voici le socle que je recommande — chaque ligne évite un agacement futur :</p>
+
+  <div class="filebar">terminal — config globale de départ</div>
+  <pre><code><span class="com"># La branche par défaut s'appelle main (comme sur GitHub)</span>
+git config --global init.defaultBranch main
+
+<span class="com"># git pull intègre par rebase → pas de commits de merge parasites</span>
+git config --global pull.rebase true
+
+<span class="com"># VS Code comme éditeur (messages de commit, rebase -i…)</span>
+git config --global core.editor <span class="str">"code --wait"</span>
+
+<span class="com"># Windows uniquement : conversion des fins de ligne CRLF ↔ LF</span>
+git config --global core.autocrlf true
+
+<span class="com"># Le style de conflit le plus lisible (montre aussi la version d'origine)</span>
+git config --global merge.conflictStyle zdiff3
+
+<span class="com"># L'alias de sécurité du chapitre 10 — autant le poser maintenant</span>
+git config --global alias.pushf <span class="str">"push --force-with-lease"</span></code></pre>
+
+  <p>Tout ça atterrit dans un fichier texte que tu peux lire, versionner dans tes dotfiles, et copier de machine en machine :</p>
+
+  <div class="filebar">~/.gitconfig — le résultat</div>
+  <pre><code>[user]
+    name = Zizou
+    email = zizou@exemple.tn
+[init]
+    defaultBranch = main
+[pull]
+    rebase = true
+[core]
+    editor = code --wait
+    autocrlf = true
+[merge]
+    conflictStyle = zdiff3
+[alias]
+    pushf = push --force-with-lease</code></pre>
+
+  <div class="callout warn">
+    <span class="label">Avertissement — les fins de ligne</span>
+    <p>Windows termine ses lignes en <code>CRLF</code>, Linux/macOS en <code>LF</code>. Sans configuration, un dev Windows peut « modifier » toutes les lignes d'un fichier juste en le sauvegardant — et le diff de sa PR montre 400 lignes changées pour une seule vraie modification. <code>core.autocrlf=true</code> règle ton poste ; côté projet, les équipes sérieuses verrouillent avec un fichier <code>.gitattributes</code> contenant <code>* text=auto eol=lf</code> — ainsi le dépôt stocke du LF quel que soit l'OS des contributeurs.</p>
+  </div>
+
+  <h3>Côté GitHub : le compte</h3>
+  <ul class="body">
+    <li><strong>Nom d'utilisateur</strong> — professionnel et stable : il apparaîtra dans les URL de tous tes projets et dans chaque mention <code>@toi</code>. Ton compte GitHub est aussi ton portfolio public.</li>
+    <li><strong>2FA obligatoire</strong> — GitHub exige l'authentification à deux facteurs pour les contributeurs actifs. Configure une app TOTP (ou une passkey) dès la création du compte, et range les codes de récupération dans ton gestionnaire de mots de passe.</li>
+    <li><strong>L'authentification Git ↔ GitHub</strong> (SSH ou HTTPS + gh) est traitée au chapitre 2, juste après le modèle mental — tu comprendras mieux <em>ce que</em> tu authentifies.</li>
+  </ul>
+
+  <div class="callout case">
+    <span class="label">Cas métier</span>
+    <p>Tu changes de machine (ou ton disque C: rend l'âme). Avec un <code>~/.gitconfig</code> versionné dans un repo <code>dotfiles</code>, ta configuration complète revient en une commande. C'est le premier réflexe « infrastructure personnelle » d'un développeur senior : tout ce qui se configure se versionne.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+
+<section class="chapter" id="ch2">
+  <span class="ch-num">Chapitre 02</span>
+  <h2 class="ct">Le modèle mental : Git local, GitHub distant</h2>
+  <hr class="ch-rule">
+  <p class="lead">La plupart des accidents de débutant en équipe viennent d'une confusion entre <em>Git</em> (l'outil sur ta machine) et <em>GitHub</em> (le serveur partagé). Avant de parler de PR ou de CI, on pose le modèle mental qui te servira dans tous les chapitres suivants.</p>
+
+  <h3>Deux mondes, un pont</h3>
+  <p>Git est un système <strong>décentralisé</strong> : ton clone local contient <em>tout</em> l'historique du projet. Tu peux committer, brancher, réécrire pendant des heures sans réseau. GitHub n'est « que » un dépôt distant parmi d'autres — mais c'est celui que toute l'équipe considère comme la <strong>source de vérité</strong>. Le pont entre les deux mondes, ce sont trois commandes : <code>fetch</code>, <code>pull</code> et <code>push</code>.</p>
+
+  <table>
+    <tr><th>Commande</th><th>Ce qu'elle fait vraiment</th><th>Touche ton travail local ?</th></tr>
+    <tr><td><code>git fetch</code></td><td>Télécharge les nouveautés du distant dans <code>origin/*</code>, sans rien changer à tes branches</td><td class="cg">Non — 100% sûre</td></tr>
+    <tr><td><code>git pull</code></td><td><code>fetch</code> + intégration (merge ou rebase) dans ta branche courante</td><td class="cb">Oui</td></tr>
+    <tr><td><code>git push</code></td><td>Envoie tes commits locaux vers le distant</td><td class="cg">Non (mais touche le distant !)</td></tr>
+  </table>
+
+  <p>Le détail que beaucoup ratent : <code>origin/main</code> n'est <strong>pas</strong> « la branche main sur GitHub en temps réel ». C'est une <em>photo locale</em> de main telle qu'elle était lors de ton dernier <code>fetch</code>. Si tu n'as pas fetché depuis trois jours, ta photo a trois jours de retard.</p>
+
+  <div class="filebar">terminal — inspecter l'état local vs distant</div>
+  <pre><code><span class="com"># Rafraîchir la photo du distant (sans rien casser)</span>
+git fetch origin
+
+<span class="com"># Où en est ma branche par rapport au distant ?</span>
+git status -sb
+<span class="com">## feature/checkout-flow...origin/feature/checkout-flow [ahead 2, behind 1]</span>
+<span class="com"># → j'ai 2 commits à pousser, et il m'en manque 1 du distant</span>
+
+<span class="com"># Voir ce que le distant a que je n'ai pas</span>
+git log HEAD..origin/main --oneline</code></pre>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Prends l'habitude de <code>git fetch</code> en arrivant le matin, avant même ton café. C'est gratuit, sans risque, et ça évite la mauvaise surprise du <code>push</code> rejeté à 18h parce que main a bougé.</p>
+  </div>
+
+  <h3>Ce que GitHub ajoute par-dessus Git</h3>
+  <p>Git ne connaît ni les pull requests, ni les issues, ni la CI. Tout ça, c'est la <strong>couche collaborative</strong> de GitHub. C'est important de le comprendre : une PR n'existe pas dans ton <code>.git</code>, c'est un objet côté serveur qui <em>pointe</em> vers deux branches. Voilà pourquoi on peut fermer une PR sans supprimer la branche, ou pousser des commits qui mettent la PR à jour automatiquement.</p>
+
+  <ul class="body">
+    <li><strong>Pull Requests</strong> — la conversation autour d'un changement (chapitres 8 à 10).</li>
+    <li><strong>Issues &amp; Projects</strong> — le suivi du travail (chapitre 15).</li>
+    <li><strong>Actions</strong> — la CI/CD intégrée (chapitres 13 et 14).</li>
+    <li><strong>Rulesets</strong> — les règles qui protègent les branches (chapitre 12).</li>
+    <li><strong>Releases, Packages, Pages…</strong> — la distribution.</li>
+  </ul>
+
+  <h3>S'authentifier proprement : SSH ou HTTPS ?</h3>
+  <p>En 2026, GitHub n'accepte plus les mots de passe pour Git depuis longtemps. Deux options sérieuses :</p>
+  <ul class="body">
+    <li><strong>SSH</strong> — une paire de clés, configurée une fois, et on n'y pense plus. C'est le choix le plus courant chez les développeurs qui vivent dans le terminal. Recommandé.</li>
+    <li><strong>HTTPS + gh CLI</strong> — <code>gh auth login</code> configure l'authentification et sert de credential helper. Très pratique aussi, surtout si tu utilises déjà <code>gh</code> (chapitre 17).</li>
+  </ul>
+
+  <div class="filebar">terminal — configuration SSH une bonne fois pour toutes</div>
+  <pre><code><span class="com"># Générer une clé moderne (ed25519, pas RSA)</span>
+ssh-keygen -t ed25519 -C <span class="str">"zizou@exemple.tn"</span>
+
+<span class="com"># Copier la clé publique, puis GitHub → Settings → SSH and GPG keys</span>
+cat ~/.ssh/id_ed25519.pub
+
+<span class="com"># Vérifier</span>
+ssh -T git@github.com
+<span class="com"># → "Hi zizou! You've successfully authenticated..."</span></code></pre>
+
+  <div class="callout note">
+    <span class="label">Note</span>
+    <p>Pour les scripts et l'automatisation, on utilise des <strong>fine-grained personal access tokens</strong> : des jetons limités à des dépôts précis et des permissions précises, avec une date d'expiration. Les tokens « classic » à tout faire sont à éviter — un token qui fuite doit faire le moins de dégâts possible.</p>
+  </div>
+
+  <div class="callout case">
+    <span class="label">Cas métier</span>
+    <p>Tu rejoins l'équipe d'une agence sur leur SaaS de réservation. Premier jour : on te donne l'accès au repo. Ton réflexe : <code>git clone git@github.com:agence/booking-app.git</code>, puis lire le README et le CONTRIBUTING <em>avant</em> d'écrire la moindre ligne. C'est exactement l'objet du chapitre 5.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+
+<section class="chapter" id="ch3">
+  <span class="ch-num">Chapitre 03</span>
+  <h2 class="ct">Git en solo : projets perso et freelance</h2>
+  <hr class="ch-rule">
+  <p class="lead">Avant l'équipe, il y a toi et ton projet. En freelance, 90% de ton Git se pratique seul — et c'est un malentendu courant de croire que Git « ne sert vraiment qu'à plusieurs ». Ce chapitre installe le workflow solo : plus léger que celui d'une équipe, mais avec la discipline minimale qui te sauvera la mise.</p>
+
+  <h3>Pourquoi Git quand on est seul ?</h3>
+  <ul class="body">
+    <li><strong>La machine à remonter le temps</strong> — chaque commit est un point de restauration. Tu peux refactorer sans peur : si ça tourne mal, l'état d'avant est à un <code>git switch --detach</code> de distance.</li>
+    <li><strong>Le courage d'expérimenter</strong> — une branche jetable coûte zéro. Tu testes une refonte du panier sur <code>experiment/nouveau-panier</code>, et si c'est raté, <code>git branch -D</code> et il n'en reste rien.</li>
+    <li><strong>La sauvegarde hors machine</strong> — un push sur un repo GitHub privé, et ton travail survit au vol du laptop et au disque qui lâche.</li>
+    <li><strong>Le journal du projet</strong> — six mois plus tard, <code>git log</code> te raconte pourquoi tu as fait ce choix bizarre dans l'API. Ton historique est ta documentation gratuite.</li>
+    <li><strong>Le futur collaborateur</strong> — le prochain dev que ton client embauchera héritera de ton repo. Un historique propre, c'est ta réputation qui reste après la fin du contrat.</li>
+  </ul>
+
+  <h3>Démarrer un projet de zéro</h3>
+  <div class="filebar">terminal — de zéro au premier push</div>
+  <pre><code><span class="com"># 1. Initialiser dans le dossier du projet</span>
+cd resto-qr-app
+git init
+
+<span class="com"># 2. Le .gitignore AVANT le premier commit (chapitre 5)</span>
+<span class="com">    — sinon node_modules et .env partent dans l'historique</span>
+
+<span class="com"># 3. Premier commit</span>
+git add .
+git commit -m <span class="str">"chore: initialise le projet Next.js"</span>
+
+<span class="com"># 4. Créer le repo GitHub et pousser — une seule commande avec gh</span>
+gh repo create resto-qr-app --private --source=. --push
+
+<span class="com"># (équivalent manuel : créer le repo sur github.com puis)</span>
+git remote add origin git@github.com:zizou/resto-qr-app.git
+git push -u origin main</code></pre>
+
+  <h3>Faut-il des branches quand on est seul ?</h3>
+  <p>Réponse honnête : <strong>pas toujours</strong>. Committer directement sur main est parfaitement acceptable pour un prototype ou un projet perso à toi seul — la cérémonie branche + PR + review n'a pas de sens sans reviewer. Mais trois situations justifient une branche même en solo :</p>
+  <ul class="body">
+    <li><strong>L'expérimentation risquée</strong> — tout ce que tu pourrais vouloir abandonner : une branche jetable, et main reste sain.</li>
+    <li><strong>Le projet client en production</strong> — dès qu'une version tourne chez le client, main doit rester déployable (le même principe qu'en équipe, chapitre 6). Le travail sur la v2 vit sur une branche, et un bug urgent sur la v1 se corrige depuis main sans embarquer tes chantiers en cours.</li>
+    <li><strong>Tester sa propre CI</strong> — s'ouvrir une PR à soi-même fait tourner les checks GitHub Actions avant le merge. Bonus discret : c'est un excellent terrain d'entraînement au workflow d'équipe des chapitres 8 à 10.</li>
+  </ul>
+
+  <div class="callout case">
+    <span class="label">Cas métier</span>
+    <p>Ton app de réservation tourne en prod chez un client de Djerba (taguée <code>v1.2.0</code>), et tu es en plein chantier v2. Le client appelle : bug bloquant sur les paiements. Sans branches : ton main contient une v2 à moitié finie, indéployable — panique. Avec la discipline solo : <code>git switch -c hotfix/paiement v1.2.0</code>, correction, tag <code>v1.2.1</code>, déploiement, puis tu ramènes le fix dans ta branche v2 avec un <code>git cherry-pick</code>. Vingt minutes, zéro sueur.</p>
+  </div>
+
+  <h3>git stash : le tiroir à travail en cours</h3>
+  <p>Tu es au milieu d'un chantier, et il faut changer de contexte <em>maintenant</em> (le hotfix ci-dessus, typiquement). Le stash met de côté tes modifications non commitées et rend le répertoire propre :</p>
+
+  <div class="filebar">terminal</div>
+  <pre><code>git stash push -m <span class="str">"WIP formulaire de réservation"</span>   <span class="com"># ranger</span>
+git stash list                                       <span class="com"># voir le tiroir</span>
+git stash pop                                        <span class="com"># reprendre (et retirer du tiroir)</span>
+git stash apply stash@{1}                            <span class="com"># reprendre sans retirer</span>
+git stash drop stash@{1}                             <span class="com"># jeter</span></code></pre>
+
+  <div class="callout warn">
+    <span class="label">Avertissement</span>
+    <p>Le stash est un <strong>tiroir temporaire</strong>, pas un lieu de stockage : un stash de trois semaines est un travail qu'on a oublié et qu'on redécouvre avec effroi. Si le travail en cours doit vivre plus de quelques heures, committe-le sur une branche (<code>wip:</code> en tête de message), quitte à nettoyer ensuite avec les outils du chapitre 7.</p>
+  </div>
+
+  <h3>La discipline minimale du solo</h3>
+  <p>Le luxe du solo, c'est d'alléger le process ; le piège, c'est de tout lâcher. Le contrat minimal que je te recommande :</p>
+  <ol class="body">
+    <li><strong>.gitignore au jour un</strong> — avant le moindre commit.</li>
+    <li><strong>Des commits fréquents et atomiques</strong> — au moins à chaque étape fonctionnelle. Le « toi de dans six mois » est un collaborateur comme un autre.</li>
+    <li><strong>Conventional Commits quand même</strong> (chapitre 7) — ça coûte trois caractères et ça garde tes réflexes affûtés pour les projets d'équipe.</li>
+    <li><strong>Un push par jour minimum</strong> — un travail non poussé n'existe que sur un seul disque dur.</li>
+    <li><strong>Un tag par livraison client</strong> — <code>v1.2.0</code> déployé = tag posé (chapitre 16). C'est ta correspondance exacte entre « ce qui tourne chez le client » et « un commit précis ».</li>
+  </ol>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Fais de tes repos solo ton terrain d'entraînement : active un ruleset léger sur main, mets une petite CI GitHub Actions, merge tes propres PR en squash. Le jour où tu rejoins l'équipe senior, tout le workflow des chapitres suivants sera déjà dans tes doigts.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+
+<section class="chapter" id="ch4">
+  <span class="ch-num">Chapitre 04</span>
+  <h2 class="ct">Le répertoire des commandes Git</h2>
+  <hr class="ch-rule">
+  <p class="lead">Ce chapitre est ta carte de référence : toutes les commandes Git qui comptent, groupées par intention, avec leurs options réellement utiles. Lis-le une fois en entier pour savoir <em>ce qui existe</em>, puis reviens-y comme dans un dictionnaire. Les commandes marquées ★ sont celles du quotidien.</p>
+
+  <h3>Configurer et démarrer</h3>
+  <table>
+    <tr><th>Commande</th><th>Rôle</th></tr>
+    <tr><td><code>git config --global user.name "…"</code></td><td>Configurer (portées : <code>--global</code> pour toi, <code>--local</code> pour ce repo)</td></tr>
+    <tr><td><code>git config --list --show-origin</code></td><td>Voir toute la config et d'où vient chaque valeur</td></tr>
+    <tr><td><code>git init</code></td><td>Créer un dépôt dans le dossier courant</td></tr>
+    <tr><td><code>git clone &lt;url&gt;</code> ★</td><td>Copier un dépôt distant (tout l'historique)</td></tr>
+    <tr><td><code>git clone --depth 1 &lt;url&gt;</code></td><td>Clone superficiel — juste le dernier commit (CI, gros repos)</td></tr>
+  </table>
+
+  <h3>Inspecter : savoir où on en est</h3>
+  <table>
+    <tr><th>Commande</th><th>Rôle</th></tr>
+    <tr><td><code>git status</code> ★ (ou <code>-sb</code> compact)</td><td>L'état des lieux — la commande à taper en cas de doute, toujours</td></tr>
+    <tr><td><code>git log --oneline --graph</code> ★</td><td>L'historique en arbre compact</td></tr>
+    <tr><td><code>git log -p -- chemin/fichier</code></td><td>L'histoire d'un fichier, diffs inclus</td></tr>
+    <tr><td><code>git log --author=sarah --since="2 weeks"</code></td><td>Filtrer par auteur, date, message (<code>--grep</code>)</td></tr>
+    <tr><td><code>git diff</code> ★</td><td>Modifs non stagées &nbsp;·&nbsp; <code>--staged</code> : ce qui partira au prochain commit</td></tr>
+    <tr><td><code>git diff main...ma-branche</code></td><td>Tout ce que ta branche apporte par rapport à main</td></tr>
+    <tr><td><code>git show abc123</code></td><td>Le détail d'un commit (message + diff)</td></tr>
+    <tr><td><code>git blame -L 40,60 fichier.ts</code></td><td>Qui a écrit ces lignes, et dans quel commit</td></tr>
+    <tr><td><code>git bisect start/good/bad</code></td><td>Recherche dichotomique du commit qui a introduit un bug</td></tr>
+  </table>
+
+  <h3>Préparer et committer</h3>
+  <table>
+    <tr><th>Commande</th><th>Rôle</th></tr>
+    <tr><td><code>git add fichier</code> / <code>git add .</code> ★</td><td>Stager (préparer pour le commit)</td></tr>
+    <tr><td><code>git add -p</code> ★</td><td>Stager bloc par bloc — l'outil des commits atomiques (chapitre 7)</td></tr>
+    <tr><td><code>git commit -m "type(scope): msg"</code> ★</td><td>Committer le staging</td></tr>
+    <tr><td><code>git commit --amend</code></td><td>Corriger le dernier commit (local uniquement !)</td></tr>
+    <tr><td><code>git restore fichier</code></td><td>⚠️ Annuler les modifs non commitées d'un fichier (perte définitive)</td></tr>
+    <tr><td><code>git restore --staged fichier</code></td><td>Dé-stager sans toucher au fichier</td></tr>
+    <tr><td><code>git rm</code> / <code>git mv</code></td><td>Supprimer / déplacer en informant Git</td></tr>
+    <tr><td><code>git clean -nd</code> puis <code>-fd</code></td><td>Lister (<code>-n</code>) puis supprimer les fichiers non suivis — toujours <code>-n</code> d'abord</td></tr>
+  </table>
+
+  <h3>Brancher et intégrer</h3>
+  <table>
+    <tr><th>Commande</th><th>Rôle</th></tr>
+    <tr><td><code>git branch</code> / <code>-a</code></td><td>Lister les branches locales / toutes (avec distantes)</td></tr>
+    <tr><td><code>git switch ma-branche</code> ★</td><td>Changer de branche &nbsp;·&nbsp; <code>-c</code> : créer et y aller</td></tr>
+    <tr><td><code>git switch --detach v1.2.0</code></td><td>Visiter un commit/tag précis (HEAD détaché, lecture seule mentale)</td></tr>
+    <tr><td><code>git branch -d</code> / <code>-D</code></td><td>Supprimer une branche mergée / de force</td></tr>
+    <tr><td><code>git merge autre-branche</code> ★</td><td>Intégrer une branche dans la courante</td></tr>
+    <tr><td><code>git rebase main</code> ★</td><td>Rejouer tes commits par-dessus main (chapitre 10)</td></tr>
+    <tr><td><code>git rebase -i HEAD~4</code></td><td>Réécrire/réordonner les 4 derniers commits (chapitre 7)</td></tr>
+    <tr><td><code>git cherry-pick abc123</code></td><td>Copier un commit précis sur la branche courante</td></tr>
+  </table>
+
+  <div class="callout note">
+    <span class="label">Note — switch vs checkout</span>
+    <p><code>git checkout</code> est l'ancienne commande à tout faire (changer de branche <em>et</em> restaurer des fichiers), source classique de confusion. Depuis Git 2.23, elle est scindée : <code>git switch</code> pour les branches, <code>git restore</code> pour les fichiers. Utilise les nouvelles — mais sache lire <code>checkout</code>, omniprésent dans les docs et les scripts existants.</p>
+  </div>
+
+  <h3>Travailler avec le distant</h3>
+  <table>
+    <tr><th>Commande</th><th>Rôle</th></tr>
+    <tr><td><code>git remote -v</code></td><td>Lister les distants configurés</td></tr>
+    <tr><td><code>git fetch origin</code> ★</td><td>Télécharger les nouveautés sans rien intégrer (100% sûre)</td></tr>
+    <tr><td><code>git fetch --prune</code></td><td>… en nettoyant les références des branches supprimées sur GitHub</td></tr>
+    <tr><td><code>git pull</code> ★</td><td>fetch + intégration dans la branche courante</td></tr>
+    <tr><td><code>git push</code> ★ &nbsp;·&nbsp; <code>-u origin br</code> au 1er push</td><td>Envoyer ses commits &nbsp;·&nbsp; <code>-u</code> lie la branche locale au distant</td></tr>
+    <tr><td><code>git push --force-with-lease</code></td><td>Forcer <em>en sécurité</em> après un rebase (chapitre 10) — jamais <code>--force</code> nu</td></tr>
+    <tr><td><code>git push origin v1.2.0</code> / <code>--tags</code></td><td>Pousser un tag / tous les tags (ils ne partent pas tout seuls)</td></tr>
+  </table>
+
+  <h3>Ranger : stash, tags, worktrees</h3>
+  <table>
+    <tr><th>Commande</th><th>Rôle</th></tr>
+    <tr><td><code>git stash push -m "…"</code> / <code>pop</code> / <code>list</code></td><td>Le tiroir à travail en cours (chapitre 3)</td></tr>
+    <tr><td><code>git tag -a v1.2.0 -m "…"</code></td><td>Tag annoté de version (chapitre 16)</td></tr>
+    <tr><td><code>git worktree add ../hotfix main</code></td><td>Un <em>second dossier de travail</em> sur le même repo — hotfix sans stasher ni changer de branche</td></tr>
+  </table>
+
+  <h3>Réparer : reset, revert, reflog</h3>
+  <p>La commande <code>reset</code> mérite son propre tableau, car ses trois modes font trois choses très différentes — c'est la source n°1 de sueurs froides :</p>
+
+  <table>
+    <tr><th>Commande</th><th>HEAD/branche</th><th>Staging</th><th>Fichiers</th><th>Usage type</th></tr>
+    <tr><td><code>git reset --soft HEAD~1</code></td><td class="cb">recule</td><td class="cg">gardé</td><td class="cg">gardés</td><td>« Défaire » le dernier commit en gardant tout stagé (re-committer autrement)</td></tr>
+    <tr><td><code>git reset HEAD~1</code> (mixed, défaut)</td><td class="cb">recule</td><td class="cb">vidé</td><td class="cg">gardés</td><td>Défaire commit + staging, retravailler les fichiers</td></tr>
+    <tr><td><code>git reset --hard HEAD~1</code></td><td class="cb">recule</td><td class="cb">vidé</td><td class="cb">écrasés ⚠️</td><td>Tout jeter et revenir à un état antérieur — destructif</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Commande</th><th>Rôle</th></tr>
+    <tr><td><code>git revert abc123</code> ★</td><td>Nouveau commit qui inverse abc123 — la SEULE annulation légitime sur du partagé</td></tr>
+    <tr><td><code>git reflog</code> ★</td><td>Le journal de tous les états de HEAD — retrouve les commits « perdus » (chapitre 19)</td></tr>
+    <tr><td><code>git merge --abort</code> / <code>rebase --abort</code> / <code>cherry-pick --abort</code></td><td>Les sorties de secours : annuler l'opération en cours et revenir à l'état d'avant</td></tr>
+  </table>
+
+  <div class="callout danger">
+    <span class="label">Danger — les trois commandes destructives</span>
+    <p>Trois commandes détruisent du travail <strong>non commité</strong>, sans filet reflog possible : <code>git restore fichier</code>, <code>git reset --hard</code>, <code>git clean -fd</code>. Avant chacune, une seconde de réflexion : « y a-t-il quelque chose de non commité que je regretterais ? ». Dans le doute, <code>git stash</code> d'abord — un stash ne coûte rien et se jette plus tard.</p>
+  </div>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Pour toute commande, <code>git help &lt;commande&gt;</code> ouvre le manuel complet, et <code>git &lt;commande&gt; -h</code> affiche le résumé des options dans le terminal. Tu n'as pas à tout mémoriser : tu dois savoir que ça existe, et où regarder.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch5">
+  <span class="ch-num">Chapitre 05</span>
+  <h2 class="ct">Le dépôt professionnel</h2>
+  <hr class="ch-rule">
+  <p class="lead">On reconnaît une équipe senior à son dépôt avant même de lire son code : les règles du jeu sont écrites, les templates guident les contributions, et personne n'a besoin de demander « comment on fait ici ? ». Ce chapitre te donne la carte de ces fichiers de gouvernance — pour les lire quand tu arrives, et les écrire quand c'est ton projet.</p>
+
+  <h3>Les fichiers que tu dois lire en arrivant</h3>
+  <table>
+    <tr><th>Fichier</th><th>Rôle</th><th>Ce que tu y cherches</th></tr>
+    <tr><td><code>README.md</code></td><td>Vitrine + guide de démarrage</td><td>Comment installer et lancer le projet en local</td></tr>
+    <tr><td><code>CONTRIBUTING.md</code></td><td>Règles de contribution</td><td>Convention de branches, de commits, process de PR</td></tr>
+    <tr><td><code>CODEOWNERS</code></td><td>Qui est responsable de quoi</td><td>Qui va reviewer ton code selon les fichiers touchés</td></tr>
+    <tr><td><code>LICENSE</code></td><td>Droits d'utilisation du code</td><td>Open source ou propriétaire</td></tr>
+    <tr><td><code>.github/</code></td><td>Templates, workflows CI</td><td>Le format attendu des issues et des PR, les checks CI</td></tr>
+    <tr><td><code>SECURITY.md</code></td><td>Signalement de vulnérabilités</td><td>Le canal pour signaler une faille (jamais une issue publique)</td></tr>
+  </table>
+
+  <h3>CODEOWNERS : la review automatique par les bons yeux</h3>
+  <p>Le fichier <code>CODEOWNERS</code> (à la racine, dans <code>.github/</code> ou <code>docs/</code>) associe des chemins à des propriétaires. Quand ta PR touche un fichier « possédé », GitHub demande automatiquement la review du propriétaire. Combiné aux rulesets (chapitre 12), on peut <em>exiger</em> son approbation avant merge.</p>
+
+  <div class="filebar">.github/CODEOWNERS</div>
+  <pre><code><span class="com"># La dernière règle qui matche gagne — ordre du plus général au plus précis</span>
+*                       @agence/dev-team
+/prisma/                @agence/backend-leads
+/app/api/               @agence/backend-leads
+/app/(marketing)/       @sarah-design
+/.github/workflows/     @agence/devops
+package.json            @agence/tech-leads</code></pre>
+
+  <div class="callout warn">
+    <span class="label">Avertissement</span>
+    <p>La syntaxe ressemble au <code>.gitignore</code> mais avec une différence clé : <strong>c'est la dernière règle qui matche qui s'applique</strong>, pas l'union de toutes. Si <code>/prisma/schema.prisma</code> matche deux lignes, seule la plus basse compte. Erreur classique dans les équipes qui découvrent le fichier.</p>
+  </div>
+
+  <h3>Templates d'issues et de PR</h3>
+  <p>Une équipe senior ne tolère pas les issues « ça marche pas » ni les PR sans description. Les templates transforment cette exigence en formulaire : impossible d'oublier les étapes de reproduction ou la checklist de test.</p>
+
+  <div class="filebar">.github/PULL_REQUEST_TEMPLATE.md</div>
+  <pre><code>## Quoi
+&lt;!-- Résumé du changement en 1-3 phrases --&gt;
+
+## Pourquoi
+&lt;!-- Lien vers l'issue : Closes #123 --&gt;
+
+## Comment tester
+&lt;!-- Étapes concrètes pour le reviewer --&gt;
+
+## Checklist
+- [ ] Tests ajoutés / mis à jour
+- [ ] Pas de `console.log` oublié
+- [ ] Migration Prisma incluse si le schéma change</code></pre>
+
+  <p>Pour les issues, on utilise aujourd'hui les <strong>issue forms</strong> en YAML (<code>.github/ISSUE_TEMPLATE/bug.yml</code>) : de vrais formulaires avec champs obligatoires, menus déroulants et labels automatiques — bien plus robustes que les templates Markdown que les gens effacent.</p>
+
+  <h3>Le .gitignore : ce qui ne doit jamais entrer</h3>
+  <p>Règle d'or : on versionne le <em>code source</em> et la <em>configuration d'exemple</em>, jamais les artefacts de build, les dépendances ni les secrets.</p>
+
+  <div class="filebar">.gitignore — projet Next.js typique</div>
+  <pre><code><span class="com"># Dépendances et builds — regénérables, donc jamais versionnés</span>
+node_modules/
+.next/
+out/
+
+<span class="com"># Secrets — JAMAIS. On versionne .env.example à la place</span>
+.env
+.env*.local
+
+<span class="com"># Bruit local</span>
+.DS_Store
+*.log</code></pre>
+
+  <div class="callout danger">
+    <span class="label">Danger</span>
+    <p>Ajouter <code>.env</code> au <code>.gitignore</code> <strong>après</strong> l'avoir déjà commité ne le retire pas de l'historique : le secret reste lisible dans tous les anciens commits, pour toujours. Un secret commité est un secret <strong>compromis</strong> — il faut le révoquer immédiatement. Procédure complète au chapitre 19.</p>
+  </div>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Versionne un <code>.env.example</code> avec toutes les clés attendues mais des valeurs bidon. Le nouveau venu fait <code>cp .env.example .env</code>, remplit les vraies valeurs, et le projet démarre. C'est le genre de détail qui rend l'onboarding fluide — et que les seniors remarquent.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch6">
+  <span class="ch-num">Chapitre 06</span>
+  <h2 class="ct">Stratégies de branches</h2>
+  <hr class="ch-rule">
+  <p class="lead">« On branche comment ici ? » est la première question à poser en arrivant dans une équipe. La réponse détermine ton quotidien : durée de vie des branches, fréquence des merges, gestion des releases. Trois modèles dominent — et un seul est devenu le standard de fait pour les applications web.</p>
+
+  <h3>Les trois modèles en présence</h3>
+
+  <h4>GitHub Flow — le standard des équipes web</h4>
+  <p>Une seule branche permanente : <code>main</code>, toujours déployable. Chaque changement passe par une branche courte + une PR + une review + la CI, puis merge dans main. Simple, adapté au déploiement continu. C'est le modèle que tu rencontreras dans 80% des équipes produit modernes, et celui que ce cours suppose par défaut.</p>
+
+  <h4>Trunk-based development — la version la plus radicale</h4>
+  <p>Même philosophie, poussée plus loin : branches de quelques <em>heures</em>, intégration dans main plusieurs fois par jour, et les fonctionnalités incomplètes sont masquées par des <strong>feature flags</strong> plutôt que par des branches longues. C'est ce que pratiquent les équipes à très haute vélocité — souvent avec une merge queue (chapitre 12).</p>
+
+  <h4>Git Flow — l'ancêtre, encore utile par endroits</h4>
+  <p>Deux branches permanentes (<code>main</code> + <code>develop</code>), des branches <code>release/*</code> et <code>hotfix/*</code>. Conçu pour les logiciels à versions publiées (mobile, desktop, embarqué). Pour une app web déployée en continu, c'est aujourd'hui considéré comme trop lourd — mais tu dois le reconnaître si tu tombes dessus.</p>
+
+  <table>
+    <tr><th>Modèle</th><th>Branches permanentes</th><th>Durée de vie des branches</th><th>Idéal pour</th></tr>
+    <tr><td>GitHub Flow</td><td><code>main</code></td><td>1–3 jours</td><td>Apps web, SaaS, déploiement continu</td></tr>
+    <tr><td>Trunk-based</td><td><code>main</code></td><td>&lt; 1 jour</td><td>Grosses équipes, haute vélocité, feature flags</td></tr>
+    <tr><td>Git Flow</td><td><code>main</code> + <code>develop</code></td><td>Semaines</td><td>Logiciels versionnés (mobile, desktop)</td></tr>
+  </table>
+
+  <h3>Pourquoi les seniors détestent les branches longues</h3>
+  <p>Ce n'est pas une lubie esthétique, c'est mathématique : plus une branche vit longtemps, plus main diverge d'elle, et plus le merge final sera douloureux. Une branche d'une semaine, c'est des conflits garantis, une review énorme, et un risque élevé de régression. La divergence coûte <em>exponentiellement</em>, pas linéairement — deux branches longues qui touchent les mêmes fichiers, c'est un après-midi perdu en résolution de conflits.</p>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Si ta fonctionnalité prend plus de trois jours, ne fais pas une branche plus longue : <strong>découpe la fonctionnalité</strong>. Livrer le schéma Prisma + l'API dans une PR, puis l'UI dans une autre, c'est presque toujours possible — et chaque morceau est reviewable en 20 minutes.</p>
+  </div>
+
+  <h3>Nommer ses branches</h3>
+  <p>La convention la plus répandue : <code>type/description-courte</code>, éventuellement avec la référence du ticket. Vérifie le CONTRIBUTING — certaines équipes l'imposent via un ruleset (chapitre 12).</p>
+
+  <div class="filebar">terminal — cycle de vie d'une branche</div>
+  <pre><code><span class="com"># Toujours partir d'un main à jour</span>
+git switch main
+git pull origin main
+
+<span class="com"># Créer la branche — type/ticket-description</span>
+git switch -c feat/BOOK-142-calendrier-dispo
+
+<span class="com"># ... travail, commits ...</span>
+
+<span class="com"># Premier push : -u lie la branche locale au distant</span>
+git push -u origin feat/BOOK-142-calendrier-dispo
+
+<span class="com"># Après le merge de la PR : nettoyage</span>
+git switch main && git pull
+git branch -d feat/BOOK-142-calendrier-dispo</code></pre>
+
+  <div class="kicker">
+    <h4>Types de branches usuels</h4>
+    <p><code>feat/</code> nouvelle fonctionnalité · <code>fix/</code> correction · <code>chore/</code> maintenance · <code>refactor/</code> refonte sans changement de comportement · <code>docs/</code> documentation · <code>hotfix/</code> correction urgente en production. On retrouvera exactement ces types dans les messages de commit au chapitre suivant — ce n'est pas un hasard.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="label">Avertissement</span>
+    <p>Ne travaille <strong>jamais directement sur main</strong>, même pour « juste un petit fix ». D'abord parce que le ruleset du repo te bloquera probablement au push ; ensuite parce que c'est le signal numéro un du développeur qui n'a pas l'habitude du travail en équipe. Une branche + une PR coûtent 30 secondes.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch7">
+  <span class="ch-num">Chapitre 07</span>
+  <h2 class="ct">L'art du commit</h2>
+  <hr class="ch-rule">
+  <p class="lead">Dans une équipe senior, l'historique Git est un outil de travail : on y cherche l'origine d'un bug (<code>git bisect</code>, <code>git blame</code>), on en génère des changelogs, on y comprend les décisions passées. Un historique de <code>wip</code>, <code>fix</code>, <code>fix2</code>, <code>vraiment fix</code> est illisible — et il dit quelque chose de son auteur.</p>
+
+  <h3>Le commit atomique</h3>
+  <p>Un commit = <strong>un changement logique complet</strong>. Pas trois fonctionnalités mélangées, pas la moitié d'un refactoring. Le test : peux-tu décrire le commit en une phrase sans « et » ? Si tu écris « ajoute le calendrier <em>et</em> corrige le bug du header <em>et</em> met à jour les deps », ce sont trois commits.</p>
+  <p>Pourquoi les seniors y tiennent : un commit atomique se <strong>revert</strong> proprement (on annule le bug sans perdre la fonctionnalité d'à côté), se <strong>cherry-pick</strong> proprement, et rend <code>git bisect</code> réellement utilisable pour retrouver le commit qui a introduit une régression.</p>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Tu as mélangé deux changements dans tes fichiers ? <code>git add -p</code> te fait valider les modifications <em>bloc par bloc</em> : tu peux stager la moitié d'un fichier dans un commit et l'autre moitié dans le suivant. C'est l'outil qui rend les commits atomiques possibles en pratique.</p>
+  </div>
+
+  <h3>Conventional Commits : la grammaire des messages</h3>
+  <p>Le standard <strong>Conventional Commits</strong> structure chaque message : <code>type(scope): description</code>. Au-delà de la lisibilité, il rend l'historique <em>exploitable par des machines</em> : génération automatique de changelog, calcul automatique de la prochaine version SemVer (chapitre 16), tri des commits par nature.</p>
+
+  <div class="filebar">exemples de messages — du quotidien au breaking change</div>
+  <pre><code><span class="com"># type(scope): description — impératif, minuscule, pas de point final</span>
+feat(booking): ajoute le calendrier de disponibilités
+fix(auth): corrige la redirection après login OAuth
+refactor(api): extrait la validation Zod dans un module partagé
+chore(deps): met à jour Prisma vers 7.2
+docs(readme): documente les variables d'environnement
+test(booking): couvre les créneaux qui se chevauchent
+
+<span class="com"># Breaking change : un "!" + un footer explicatif</span>
+feat(api)!: renomme /api/bookings en /api/reservations
+
+BREAKING CHANGE: les clients doivent migrer vers /api/reservations.
+L'ancien endpoint répond 410 Gone jusqu'à la v3.</code></pre>
+
+  <div class="kicker">
+    <h4>Anatomie complète</h4>
+    <p><strong>Ligne 1</strong> (≤ 72 caractères) : <code>type(scope): quoi</code>. <strong>Corps</strong> (optionnel, après une ligne vide) : le <em>pourquoi</em> — le diff montre déjà le quoi. <strong>Footer</strong> : références (<code>Closes #142</code>) et <code>BREAKING CHANGE:</code>.</p>
+  </div>
+
+  <h3>Réécrire son historique local — sans peur, mais avec une règle</h3>
+  <p>Voici LA règle qui sépare le réécrivable de l'intouchable :</p>
+
+  <div class="callout danger">
+    <span class="label">Danger — la frontière sacrée</span>
+    <p><strong>Tant que tes commits ne sont que locaux (ou seuls sur ta branche de PR), réécris autant que tu veux. Dès qu'un commit est sur une branche partagée (main, develop, la branche d'un collègue), il est intouchable.</strong> Réécrire un historique partagé désynchronise le dépôt de tous tes collègues — c'est l'incident classique du junior, et il se paie en heures d'équipe perdues.</p>
+  </div>
+
+  <p>À l'intérieur de cette frontière, trois outils à maîtriser :</p>
+
+  <h4>1. Corriger le dernier commit : <code>--amend</code></h4>
+  <div class="filebar">terminal</div>
+  <pre><code><span class="com"># Oublié un fichier ? Typo dans le message ?</span>
+git add fichier-oublie.ts
+git commit --amend --no-edit      <span class="com"># fusionne dans le dernier commit</span>
+git commit --amend -m <span class="str">"feat(booking): nouveau message"</span></code></pre>
+
+  <h4>2. Nettoyer plusieurs commits : <code>rebase -i</code></h4>
+  <div class="filebar">terminal — avant d'ouvrir la PR</div>
+  <pre><code><span class="com"># Réorganiser les 4 derniers commits</span>
+git rebase -i HEAD~4
+
+<span class="com"># L'éditeur s'ouvre — tu choisis le sort de chaque commit :</span>
+<span class="com">#   pick   → garder tel quel</span>
+<span class="com">#   reword → garder, changer le message</span>
+<span class="com">#   squash → fusionner avec le commit du dessus (messages combinés)</span>
+<span class="com">#   fixup  → fusionner en jetant le message</span>
+<span class="com">#   drop   → supprimer</span>
+<span class="com"># On peut aussi réordonner les lignes.</span></code></pre>
+
+  <h4>3. Le combo pro : <code>fixup</code> + <code>autosquash</code></h4>
+  <div class="filebar">terminal — corriger un commit précis pendant la review</div>
+  <pre><code><span class="com"># Le reviewer pointe un souci dans le commit abc123. Tu corriges, puis :</span>
+git add .
+git commit --fixup abc123          <span class="com"># crée "fixup! &lt;message du commit visé&gt;"</span>
+
+<span class="com"># Plus tard, un seul rebase range tout automatiquement :</span>
+git rebase -i --autosquash main</code></pre>
+
+  <div class="callout note">
+    <span class="label">Note</span>
+    <p>Certaines équipes ne nettoient pas l'historique des PR parce qu'elles mergent en <strong>squash</strong> (chapitre 10) : tous les commits de la PR fusionnent en un seul au merge, donc les <code>wip</code> intermédiaires disparaissent. Renseigne-toi sur la politique de merge de l'équipe — elle détermine le niveau de soin à mettre dans les commits intermédiaires. Le message final, lui, doit toujours être impeccable.</p>
+  </div>
+
+  <div class="callout case">
+    <span class="label">Cas métier</span>
+    <p>Six mois après la mise en prod du module de paiement, un bug apparaît sur les remboursements. Avec un historique en Conventional Commits atomiques, <code>git log --oneline -- app/api/refunds/</code> raconte toute l'histoire du fichier, et <code>git bisect</code> isole le commit fautif en cinq itérations. Avec un historique de <code>fix2</code> et de commits fourre-tout, tu relis des diffs de 40 fichiers à la main.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch8">
+  <span class="ch-num">Chapitre 08</span>
+  <h2 class="ct">La Pull Request</h2>
+  <hr class="ch-rule">
+  <p class="lead">La PR est l'unité de travail visible de l'équipe : c'est là que ton code rencontre les autres. Une bonne PR se fait merger en quelques heures ; une mauvaise traîne trois jours et épuise tout le monde. La différence tient à trois choses : la taille, la description, et le moment où tu la rends visible.</p>
+
+  <h3>Anatomie d'une PR</h3>
+  <p>Une PR dit à GitHub : « je propose d'intégrer la branche <code>feat/BOOK-142-calendrier</code> (head) dans <code>main</code> (base) ». Autour de cette proposition, GitHub assemble : le <strong>diff</strong>, la <strong>conversation</strong>, les <strong>reviews</strong>, les <strong>checks CI</strong>, et les métadonnées (labels, assignees, milestone, issues liées). Tout commit poussé sur la branche head met la PR à jour automatiquement.</p>
+
+  <h3>La taille : le facteur numéro un</h3>
+  <p>C'est le consensus le plus solide du métier : <strong>les petites PR sont mieux reviewées, plus vite mergées, et causent moins de bugs</strong>. Au-delà de ~400 lignes modifiées, l'attention du reviewer s'effondre et la review devient un survol poli. Vise 100 à 300 lignes ; au-delà, découpe.</p>
+
+  <div class="callout tip">
+    <span class="label">Astuce — comment découper</span>
+    <p>Découpe par <strong>couches</strong> (schéma Prisma → API → UI), par <strong>étapes</strong> (refactoring préparatoire dans une PR, fonctionnalité dans la suivante), ou par <strong>périmètre</strong> (le happy path d'abord, les cas limites ensuite). Un refactoring de renommage massif mérite sa propre PR : mélangé à de la logique, il noie le signal dans le bruit.</p>
+  </div>
+
+  <h3>La description : écrire pour le reviewer</h3>
+  <p>Le reviewer n'a pas ton contexte. Ta description doit lui donner en 30 secondes : <strong>quoi</strong> (le changement), <strong>pourquoi</strong> (le problème, l'issue liée), <strong>comment tester</strong> (étapes concrètes), et ce qui est <strong>hors périmètre</strong> (pour désamorcer les « et pourquoi tu n'as pas aussi… »).</p>
+
+  <div class="filebar">exemple de description de PR</div>
+  <pre><code>## Quoi
+Ajoute le calendrier de disponibilités sur la page de réservation.
+Composant `AvailabilityCalendar` + endpoint `GET /api/availability`.
+
+## Pourquoi
+Closes #142 — les clients réservaient des créneaux déjà pris,
+le calendrier n'affichait pas l'occupation en temps réel.
+
+## Comment tester
+1. `pnpm dev`, ouvrir /reservation
+2. Créer une résa sur demain 10h dans un autre onglet
+3. Vérifier que le créneau passe en grisé sans recharger
+
+## Hors périmètre
+La gestion des fuseaux horaires → issue #150 dédiée.
+
+## Screenshots
+&lt;avant / après&gt;</code></pre>
+
+  <div class="callout note">
+    <span class="label">Note</span>
+    <p>Le mot-clé <code>Closes #142</code> (ou <code>Fixes</code>, <code>Resolves</code>) crée un lien automatique : l'issue se fermera toute seule au merge de la PR. C'est le fil qui relie le « pourquoi » (l'issue) au « comment » (la PR) — les équipes senior s'en servent systématiquement (chapitre 15).</p>
+  </div>
+
+  <h3>Draft PR : rendre le travail visible tôt</h3>
+  <p>Une <strong>draft PR</strong> est une PR marquée « en cours » : elle ne notifie pas les reviewers et ne peut pas être mergée. C'est l'outil parfait pour ouvrir sa PR dès le premier commit : la CI tourne à chaque push, l'équipe voit où tu en es, et tu peux demander un avis informel sur une direction avant d'avoir tout construit. Quand c'est prêt : « Ready for review ».</p>
+
+  <div class="filebar">terminal — avec gh CLI</div>
+  <pre><code><span class="com"># Ouvrir en draft dès le début du travail</span>
+gh pr create --draft --title <span class="str">"feat(booking): calendrier de disponibilités"</span> \
+             --body <span class="str">"Closes #142 — WIP, structure posée, logique à venir"</span>
+
+<span class="com"># Quand c'est prêt</span>
+gh pr ready</code></pre>
+
+  <h3>Stacked PRs : enchaîner sans attendre</h3>
+  <p>Problème classique : ta PR « API » attend sa review, mais l'UI que tu veux commencer en dépend. La réponse des équipes à haute vélocité : les <strong>stacked PRs</strong> — chaque branche cible la précédente au lieu de main, formant une pile de petites PR dépendantes, reviewables séparément.</p>
+  <p>Historiquement, maintenir une pile à la main était pénible (chaque modification en bas de pile obligeait à re-rebaser tout le dessus). Des outils tiers comme <strong>Graphite</strong> ont industrialisé le pattern, et <cite index="20-1">GitHub a lancé en 2026 son propre workflow natif de stacked PRs via une extension CLI, gh-stack, dont la commande <code>gh stack sync</code> propage un rebase sur toute la pile</cite>. <cite index="20-1">La fonctionnalité est entrée en préversion privée en avril 2026 avec une liste d'attente</cite> — vérifie sa disponibilité au moment où tu lis ceci.</p>
+
+  <div class="callout warn">
+    <span class="label">Avertissement</span>
+    <p>Ne te lance pas dans les stacked PRs sans outillage (gh-stack, Graphite) ni sans l'accord de l'équipe : gérées à la main, les piles se transforment vite en nœud de rebases. Pour 90% des cas, la bonne réponse reste : <strong>des PR petites et indépendantes</strong>.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch9">
+  <span class="ch-num">Chapitre 09</span>
+  <h2 class="ct">La code review</h2>
+  <hr class="ch-rule">
+  <p class="lead">La review est le rituel central d'une équipe senior : c'est là que la qualité se joue, que le savoir circule, et que ta réputation professionnelle se construit — dans les deux sens. Savoir donner ET recevoir une review est probablement la compétence la plus rentable de ce cours.</p>
+
+  <h3>La mécanique GitHub</h3>
+  <p>Sur l'onglet <em>Files changed</em> d'une PR, tu commentes ligne par ligne. Les commentaires s'accumulent en <strong>pending</strong> jusqu'à ce que tu soumettes ta review avec l'un des trois verdicts :</p>
+  <ul class="body">
+    <li><strong>Comment</strong> — remarques sans position ferme. Pour un avis en passant.</li>
+    <li><strong>Approve</strong> — c'est bon pour toi. Compte dans les approbations requises par le ruleset.</li>
+    <li><strong>Request changes</strong> — quelque chose doit changer avant merge. <em>Bloquant</em> : ta re-review sera nécessaire.</li>
+  </ul>
+
+  <div class="callout tip">
+    <span class="label">Astuce — les suggestions</span>
+    <p>Pour une petite correction (typo, renommage), utilise le bloc <code>```suggestion</code> dans ton commentaire : l'auteur applique ta proposition en un clic, et ça crée un vrai commit. C'est plus rapide et plus aimable qu'un « renomme cette variable » sec.</p>
+  </div>
+
+  <h3>Donner une bonne review</h3>
+  <p>Ce qu'on attend d'un reviewer, dans l'ordre d'importance :</p>
+  <ol class="body">
+    <li><strong>La correction</strong> — le code fait-il ce que la PR annonce ? Les cas limites (liste vide, erreur réseau, double-clic) sont-ils gérés ?</li>
+    <li><strong>La sécurité et les données</strong> — validation des entrées, autorisations, migrations réversibles.</li>
+    <li><strong>La lisibilité</strong> — quelqu'un comprendra-t-il ce code dans six mois ?</li>
+    <li><strong>La cohérence</strong> — respecte-t-il les conventions du projet ?</li>
+  </ol>
+  <p>Et ce qu'on n'attend <em>pas</em> : les débats de style que le linter devrait trancher. Si l'équipe se dispute sur les points-virgules en review, le vrai bug est l'absence de Prettier/ESLint en CI.</p>
+
+  <div class="kicker">
+    <h4>Le ton : commenter le code, jamais la personne</h4>
+    <p><span class="cb">❌</span> « Tu as encore oublié de gérer l'erreur. » &nbsp;→&nbsp; <span class="cg">✅</span> « Que se passe-t-il ici si l'API répond 500 ? On pourrait afficher un toast d'erreur. »<br>
+    Formuler en <strong>questions</strong> et en <strong>propositions</strong>, préfixer les remarques mineures par <code>nit:</code> (pour <em>nitpick</em> — « détail, non bloquant »), et dire aussi ce qui est <strong>bien</strong> : une review n'est pas une liste de reproches.</p>
+  </div>
+
+  <h3>Recevoir une review</h3>
+  <p>Le réflexe à installer : <strong>les commentaires visent le code, pas toi</strong>. Une review exigeante est un investissement de ton collègue dans ton travail — la pire review est celle qu'on ne te fait pas. Concrètement :</p>
+  <ul class="body">
+    <li><strong>Réponds à chaque commentaire</strong>, même par « Bien vu, corrigé en <code>abc123</code> ». Un commentaire ignoré, c'est un reviewer qui se demande si tu l'as lu.</li>
+    <li><strong>Ne résous pas les conversations des autres</strong> sans réponse : dans beaucoup d'équipes, c'est le reviewer qui marque sa propre conversation comme résolue. Vérifie la culture locale.</li>
+    <li><strong>Désaccord ?</strong> Argumente une fois, calmement, avec des faits. Si ça persiste, tranchez à deux en appel de cinq minutes — dix échanges écrits sont un signal qu'il faut passer à la voix.</li>
+    <li><strong>Corrections faites ?</strong> Pousse tes commits puis clique <strong>re-request review</strong> (l'icône 🔄 à côté du reviewer) : sans ça, le reviewer n'est pas notifié et ta PR dort.</li>
+  </ul>
+
+  <div class="callout warn">
+    <span class="label">Avertissement</span>
+    <p>Ne pousse jamais un <code>force push</code> qui réécrit les commits déjà reviewés <em>pendant</em> une review sans prévenir : les commentaires du reviewer peuvent se retrouver rattachés à du code disparu, et il devra tout relire. Si tu dois rebaser en cours de review, dis-le dans la conversation. Les commits <code>fixup</code> (chapitre 7) existent exactement pour ça.</p>
+  </div>
+
+  <div class="callout case">
+    <span class="label">Cas métier</span>
+    <p>Ta première PR dans l'équipe reçoit 23 commentaires. C'est normal — et c'est même bon signe : l'équipe t'onboarde via la review. Traite chaque commentaire, pose des questions sur ce que tu ne comprends pas, et note les patterns récurrents dans un coin : au bout de trois PR, tu auras absorbé 80% des conventions implicites de l'équipe.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch10">
+  <span class="ch-num">Chapitre 10</span>
+  <h2 class="ct">Synchroniser et merger</h2>
+  <hr class="ch-rule">
+  <p class="lead">Pendant que ta PR vit sa vie, main avance. Il faut savoir ramener les nouveautés de main dans ta branche (merge ou rebase ?), résoudre les conflits sans transpirer, et comprendre les trois façons dont GitHub peut merger ta PR — car elles produisent des historiques très différents.</p>
+
+  <h3>Mettre sa branche à jour : merge ou rebase ?</h3>
+  <p>Deux écoles, un même objectif : intégrer les commits récents de main dans ta branche de travail.</p>
+
+  <div class="filebar">terminal — les deux approches</div>
+  <pre><code><span class="com"># École 1 : merge — on tisse les historiques</span>
+git switch feat/BOOK-142-calendrier
+git fetch origin
+git merge origin/main
+<span class="com"># → crée un commit de merge dans ta branche. Historique fidèle mais chargé.</span>
+
+<span class="com"># École 2 : rebase — on rejoue tes commits par-dessus main</span>
+git fetch origin
+git rebase origin/main
+<span class="com"># → historique linéaire, comme si tu avais commencé ce matin.</span>
+<span class="com">   MAIS tes commits sont réécrits (nouveaux SHA).</span></code></pre>
+
+  <table>
+    <tr><th></th><th>merge</th><th>rebase</th></tr>
+    <tr><td>Historique</td><td>Fidèle, avec commits de merge</td><td class="cg">Linéaire, propre</td></tr>
+    <tr><td>Commits réécrits ?</td><td class="cg">Non</td><td class="cb">Oui → force push nécessaire</td></tr>
+    <tr><td>Conflits</td><td>Tous d'un coup</td><td>Commit par commit</td></tr>
+    <tr><td>Sur une branche partagée ?</td><td class="cg">Toujours OK</td><td class="cb">Interdit (frontière sacrée, ch. 7)</td></tr>
+  </table>
+
+  <p>Mon conseil tranché : <strong>rebase ta branche de PR tant que tu es seul dessus</strong> (c'est le cas normal), l'historique reste lisible. Si plusieurs personnes poussent sur la même branche, merge. Et dans tous les cas, suis la convention de l'équipe si elle en a une.</p>
+
+  <h3>Force push : uniquement <code>--force-with-lease</code></h3>
+  <p>Après un rebase, le push est rejeté (l'historique distant et le tien ont divergé). Il faut forcer — mais jamais avec <code>--force</code> nu :</p>
+
+  <div class="filebar">terminal</div>
+  <pre><code><span class="com"># ✅ Refuse d'écraser si quelqu'un a poussé entre-temps</span>
+git push --force-with-lease
+
+<span class="com"># ❌ Écrase aveuglément, même le travail d'un collègue</span>
+git push --force</code></pre>
+
+  <div class="callout danger">
+    <span class="label">Danger</span>
+    <p><code>--force-with-lease</code> vérifie que le distant est bien dans l'état que tu connais avant d'écraser. Si un collègue a poussé sur la branche pendant ton rebase, le push échoue au lieu de <strong>détruire silencieusement son travail</strong>. Fais-en un alias, et bannis <code>--force</code> de tes doigts : <code>git config --global alias.pushf "push --force-with-lease"</code>.</p>
+  </div>
+
+  <h3>Résoudre un conflit sans paniquer</h3>
+  <p>Un conflit n'est pas une erreur : c'est Git qui te dit « deux modifications se chevauchent, tranche pour moi ». La méthode :</p>
+
+  <div class="filebar">terminal — résolution pas à pas</div>
+  <pre><code>git rebase origin/main
+<span class="com"># CONFLICT (content): Merge conflict in app/api/availability/route.ts</span>
+
+<span class="com"># 1. Ouvrir le fichier — les marqueurs délimitent les deux versions :</span>
+<span class="com">#    &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD           ← la version de main (base du rebase)</span>
+<span class="com">#    =======</span>
+<span class="com">#    &gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/...       ← ta version</span>
+
+<span class="com"># 2. Éditer pour garder le bon résultat (souvent un mélange des deux),</span>
+<span class="com">#    supprimer les marqueurs, vérifier que ça compile / que les tests passent</span>
+pnpm test
+
+<span class="com"># 3. Continuer</span>
+git add app/api/availability/route.ts
+git rebase --continue
+
+<span class="com"># Perdu ? Tout annuler et revenir à l'état d'avant :</span>
+git rebase --abort</code></pre>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Le vrai piège des conflits n'est pas syntaxique, il est <strong>sémantique</strong> : les deux versions peuvent se fusionner proprement et produire un code faux. Après chaque résolution, relance les tests avant de continuer. Et si le conflit touche du code que tu ne connais pas, appelle son auteur — deux minutes de conversation valent mieux qu'une résolution devinée.</p>
+  </div>
+
+  <div class="callout note">
+    <span class="label">Note</span>
+    <p>Ce survol suffit pour les conflits simples du quotidien. Pour tout le reste — le style zdiff3, l'inversion ours/theirs en rebase, les lockfiles, rerere et la prévention — le <strong>chapitre 11</strong> y consacre une plongée complète.</p>
+  </div>
+
+  <h3>Les trois boutons de merge d'une PR</h3>
+  <p>Au moment de merger, GitHub propose jusqu'à trois stratégies — le choix est souvent imposé par la configuration du repo, et il façonne l'historique de main :</p>
+
+  <table>
+    <tr><th>Stratégie</th><th>Ce qui atterrit sur main</th><th>Quand c'est le bon choix</th></tr>
+    <tr><td><strong>Merge commit</strong></td><td>Tous tes commits + un commit de merge</td><td>L'équipe veut l'historique détaillé des PR (et des commits soignés !)</td></tr>
+    <tr><td><strong>Squash and merge</strong></td><td><strong>Un seul commit</strong> résumant toute la PR</td><td>Le standard de fait : main reste linéaire, 1 PR = 1 commit, revert trivial</td></tr>
+    <tr><td><strong>Rebase and merge</strong></td><td>Tes commits rejoués un à un, sans commit de merge</td><td>Historique linéaire ET détaillé — exige des commits irréprochables</td></tr>
+  </table>
+
+  <p>Le <strong>squash</strong> domine dans les équipes produit : main devient une suite lisible de « une PR = un commit Conventional », le changelog s'en déduit, et annuler une fonctionnalité entière tient en un <code>git revert</code>. Son prix : le détail des commits intermédiaires disparaît de main (il reste consultable dans la PR fermée).</p>
+
+  <div class="callout note">
+    <span class="label">Note</span>
+    <p>Avec le squash, le <strong>titre de la PR devient le message du commit</strong> sur main. D'où l'habitude senior de titrer ses PR en Conventional Commits (<code>feat(booking): calendrier de disponibilités</code>) — et l'existence de checks CI qui valident le titre de la PR plutôt que les messages des commits.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+
+<section class="chapter" id="ch11">
+  <span class="ch-num">Chapitre 11</span>
+  <h2 class="ct">Conflits de merge : la plongée complète</h2>
+  <hr class="ch-rule">
+  <p class="lead">Le chapitre précédent t'a donné le geste de base ; celui-ci t'apprend à ne plus jamais craindre un conflit. On dissèque les marqueurs, on démonte le piège le plus vicieux de Git (l'inversion ours/theirs en rebase), on traite les cas réels comme le lockfile pnpm, et on finit par la vraie compétence senior : faire en sorte que les conflits n'arrivent presque jamais.</p>
+
+  <h3>D'où vient un conflit, exactement ?</h3>
+  <p>Au moment d'intégrer deux branches, Git compare trois états : la <strong>base commune</strong> (le dernier commit partagé par les deux branches), <strong>ta version</strong>, et <strong>l'autre version</strong>. Si un même passage n'a été modifié que d'un côté, Git prend ce côté automatiquement — c'est le cas de l'écrasante majorité des lignes, et c'est pour ça que la plupart des merges passent sans bruit. Le conflit ne surgit que lorsque <strong>les deux branches ont modifié les mêmes lignes</strong> (ou qu'une branche a modifié un fichier que l'autre a supprimé). Git connaît le texte, pas ton intention : il s'arrête et te tend le stylo.</p>
+
+  <h3>Lire les marqueurs — avec la version d'origine</h3>
+  <p>Avec le style <code>zdiff3</code> configuré au chapitre 1, les marqueurs montrent <strong>trois</strong> blocs et non deux — et ça change tout, car tu vois ce que disait le code <em>avant</em> les deux modifications :</p>
+
+  <div class="filebar">app/lib/pricing.ts — conflit en style zdiff3</div>
+  <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+<span class="kw">const</span> total = subtotal * <span class="num">1.19</span>; <span class="com">// TVA 19%</span>
+||||||| base
+<span class="kw">const</span> total = subtotal * <span class="num">1.18</span>;
+=======
+<span class="kw">const</span> total = applyVat(subtotal, config.vatRate);
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/config-tva</code></pre>
+
+  <p>Lecture : la base disait <code>1.18</code>. Un côté (HEAD) a corrigé le taux à <code>1.19</code> ; l'autre a extrait le taux dans la config. Grâce au bloc du milieu, l'intention des deux changements est limpide — et la bonne résolution aussi : garder la version configurable <em>et</em> vérifier que <code>config.vatRate</code> vaut bien le nouveau taux. Sans la base (style par défaut), tu aurais dû deviner qui avait changé quoi.</p>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Pendant un conflit, <code>git status</code> liste les fichiers <code>both modified</code>, et <code>git diff</code> affiche uniquement les zones en conflit. Quand tout est résolu et stagé, <code>git diff --staged</code> te montre la résolution finale — dernière relecture avant de continuer.</p>
+  </div>
+
+  <h3>ours / theirs — et le piège du rebase</h3>
+  <p>Git nomme les deux camps <code>ours</code> (la branche sur laquelle l'opération s'exécute) et <code>theirs</code> (ce qu'on intègre). En <strong>merge</strong>, c'est intuitif : tu es sur ta branche, <code>ours</code> = ton code. Mais en <strong>rebase</strong>, la mécanique s'inverse — et c'est le piège classique :</p>
+
+  <div class="callout danger">
+    <span class="label">Danger — l'inversion du rebase</span>
+    <p>Un rebase rejoue <em>tes</em> commits par-dessus main : techniquement, Git se place sur main et y applique tes commits un à un. Résultat contre-intuitif : pendant un <code>git rebase origin/main</code>, <strong><code>ours</code> = main</strong> (la branche d'accueil) et <strong><code>theirs</code> = TES commits</strong>. Celui qui tape <code>git checkout --ours .</code> en croyant « garder mon travail » vient de faire exactement l'inverse. Avant d'utiliser ours/theirs en rebase, relis cette boîte.</p>
+  </div>
+
+  <div class="filebar">terminal — résolution en bloc par fichier</div>
+  <pre><code><span class="com"># Prendre entièrement une version pour UN fichier (utile pour les fichiers générés)</span>
+git checkout --ours   chemin/fichier   <span class="com"># version de la branche d'accueil</span>
+git checkout --theirs chemin/fichier   <span class="com"># version de la branche intégrée</span>
+git add chemin/fichier                 <span class="com"># marquer comme résolu</span></code></pre>
+
+  <h3>La méthode complète, pas à pas</h3>
+  <ol class="body">
+    <li><strong>Respire</strong> — rien n'est cassé. L'opération est en pause, et <code>--abort</code> ramène toujours à l'état d'avant.</li>
+    <li><strong>Inventaire</strong> — <code>git status</code> : combien de fichiers ? Lesquels sont à toi, lesquels sont générés ?</li>
+    <li><strong>Fichiers générés d'abord</strong> — lockfiles, snapshots, builds : on ne les fusionne jamais à la main (voir ci-dessous).</li>
+    <li><strong>Fichiers de code ensuite</strong> — pour chacun : lire les trois blocs, comprendre les <em>deux intentions</em>, écrire le résultat qui honore les deux, supprimer les marqueurs.</li>
+    <li><strong>Vérifier</strong> — le code compile, les tests passent : <code>pnpm typecheck && pnpm test</code>. Un conflit « résolu » qui casse les tests n'est pas résolu.</li>
+    <li><strong>Continuer</strong> — <code>git add</code> des fichiers résolus, puis <code>git rebase --continue</code> (ou <code>git commit</code> pour un merge). En rebase, l'opération peut s'arrêter à nouveau sur le commit suivant : c'est normal, on répète.</li>
+  </ol>
+
+  <div class="callout warn">
+    <span class="label">Avertissement — le conflit sémantique</span>
+    <p>Le pire conflit est celui que Git ne voit pas : ta branche renomme la fonction <code>getPrice()</code> en <code>getUnitPrice()</code>, celle du collègue ajoute un appel à <code>getPrice()</code> dans un <em>autre</em> fichier. Aucune ligne commune → merge automatique silencieux → code qui ne compile plus. C'est pour ça que l'étape 5 (compiler + tester après <em>chaque</em> intégration) n'est pas optionnelle, même quand Git n'a signalé aucun conflit.</p>
+  </div>
+
+  <h3>Cas réel : le conflit de pnpm-lock.yaml</h3>
+  <p>Le conflit le plus fréquent d'un projet Next.js n'est pas dans ton code : c'est le lockfile, dès que deux branches ajoutent des dépendances. Règle absolue : <strong>on ne résout jamais un lockfile à la main</strong> — c'est un fichier généré de plusieurs milliers de lignes, une fusion manuelle produit un état incohérent.</p>
+
+  <div class="filebar">terminal — la bonne procédure</div>
+  <pre><code><span class="com"># En plein rebase sur main, conflit sur pnpm-lock.yaml :</span>
+
+<span class="com"># 1. Prendre la version de main (= ours en rebase, cf. l'inversion !)</span>
+git checkout --ours pnpm-lock.yaml
+
+<span class="com"># 2. Régénérer le lockfile à partir du package.json fusionné</span>
+pnpm install
+
+<span class="com"># 3. Marquer résolu et continuer</span>
+git add pnpm-lock.yaml
+git rebase --continue</code></pre>
+
+  <p>Le principe se généralise à tout fichier généré (snapshots de tests, fichiers de build commités, client Prisma généré si versionné) : on résout la <em>source</em> (package.json, schéma), puis on <strong>regénère</strong> l'artefact.</p>
+
+  <h3>Les sorties de secours</h3>
+  <table>
+    <tr><th>Situation</th><th>Commande</th><th>Effet</th></tr>
+    <tr><td>Merge en cours qui tourne mal</td><td><code>git merge --abort</code></td><td>Retour exact à l'état d'avant le merge</td></tr>
+    <tr><td>Rebase en cours qui tourne mal</td><td><code>git rebase --abort</code></td><td>Retour exact à l'état d'avant le rebase</td></tr>
+    <tr><td>Cherry-pick conflictuel</td><td><code>git cherry-pick --abort</code></td><td>Idem</td></tr>
+    <tr><td>Résolution d'un fichier ratée, on recommence</td><td><code>git checkout -m fichier</code></td><td>Restaure les marqueurs de conflit du fichier</td></tr>
+  </table>
+
+  <h3>rerere : Git mémorise tes résolutions</h3>
+  <p>Si tu rebases souvent une branche longue, tu re-résous parfois <em>le même</em> conflit à chaque fois. La fonction <code>rerere</code> (« reuse recorded resolution ») enregistre chaque résolution et la rejoue automatiquement quand le conflit identique réapparaît :</p>
+
+  <div class="filebar">terminal — à activer une fois pour toutes</div>
+  <pre><code>git config --global rerere.enabled true</code></pre>
+
+  <h3>La vraie compétence : prévenir</h3>
+  <ul class="body">
+    <li><strong>Des branches courtes</strong> (chapitre 6) — la cause n°1 des gros conflits est la divergence prolongée. Une branche d'un jour ne connaît presque jamais de conflit.</li>
+    <li><strong>Rebase souvent</strong> — intégrer main chaque matin, c'est affronter les conflits en petites doses fraîches plutôt qu'en avalanche le jour du merge.</li>
+    <li><strong>Ne mélange pas reformatage et logique</strong> — un <code>prettier --write .</code> global dans une PR de fonctionnalité crée des conflits avec <em>toutes</em> les branches ouvertes. Le reformatage massif se fait dans une PR dédiée, coordonnée avec l'équipe.</li>
+    <li><strong>Parle</strong> — si deux personnes s'apprêtent à toucher le même module, deux phrases au daily évitent deux heures de résolution. Les conflits Git sont souvent des conflits de coordination.</li>
+  </ul>
+
+  <div class="callout note">
+    <span class="label">Note</span>
+    <p>Pour la résolution <em>visuelle</em> des conflits — vue trois panneaux, boutons Accept Current/Incoming/Both — le Merge Editor de VS Code est excellent : il est traité en détail au chapitre 18. La mécanique reste exactement celle de ce chapitre ; seul l'outillage change.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch12">
+  <span class="ch-num">Chapitre 12</span>
+  <h2 class="ct">Protéger main : rulesets et merge queue</h2>
+  <hr class="ch-rule">
+  <p class="lead">« Main est toujours déployable » n'est pas un vœu pieux : c'est une propriété qu'on <em>impose techniquement</em>. GitHub fournit pour ça les rulesets — le successeur des branch protection rules — et, pour les repos à fort trafic, la merge queue. Comprendre ces mécanismes t'explique pourquoi le bouton merge est parfois gris, et te prépare à configurer tes propres repos.</p>
+
+  <h3>Rulesets : le système actuel</h3>
+  <p>Historiquement, on protégeait main avec les <strong>branch protection rules</strong>. Elles existent toujours, mais elles ont un défaut structurel : <cite index="3-1">une seule règle de protection s'applique à la fois, ce qui rend difficile de savoir laquelle s'appliquera quand plusieurs règles ciblent la même branche</cite>. Les <strong>rulesets</strong>, leur successeur, corrigent ça : <cite index="1-1">plusieurs rulesets peuvent s'appliquer en même temps, et quand ils se chevauchent leurs règles s'agrègent — c'est la version la plus restrictive de chaque règle qui l'emporte</cite>. Ils apportent aussi :</p>
+  <ul class="body">
+    <li><strong>La portée organisation</strong> — <cite index="1-1">un ruleset peut s'appliquer à plusieurs dépôts d'une organisation (plans Team et Enterprise)</cite> : la politique « 2 reviews sur main » se définit une fois pour 40 repos.</li>
+    <li><strong>Les tags et les pushes</strong> — <cite index="1-1">les rulesets peuvent cibler les branches ou les tags, ou bloquer des pushes sur un dépôt et tout son réseau de forks</cite>.</li>
+    <li><strong>Le mode Evaluate</strong> — <cite index="4-1">un ruleset peut être « Disabled », « Enabled », mais aussi « Evaluate » : dans ce mode, l'onglet Insights montre l'évaluation non bloquante du ruleset, utile pour mesurer l'impact avant de l'activer</cite>.</li>
+    <li><strong>La transparence</strong> — <cite index="1-1">toute personne ayant accès en lecture au dépôt peut consulter ses rulesets</cite> ; tu peux donc toujours savoir <em>pourquoi</em> ton push est refusé.</li>
+  </ul>
+
+  <div class="callout note">
+    <span class="label">Note</span>
+    <p>En 2026, la recommandation est claire : <strong>nouveaux besoins → rulesets</strong>. Tu croiseras encore des branch protection rules dans les repos existants — elles cohabitent avec les rulesets, et là aussi le plus restrictif gagne. Sache lire les deux.</p>
+  </div>
+
+  <h3>Le ruleset type d'une équipe produit</h3>
+  <p>Voici la configuration qu'on retrouve, à quelques variantes près, sur le main de la plupart des équipes sérieuses (Settings → Rules → Rulesets) :</p>
+
+  <table>
+    <tr><th>Règle</th><th>Effet</th></tr>
+    <tr><td>Require a pull request before merging</td><td>Impossible de pousser directement sur main — tout passe par une PR</td></tr>
+    <tr><td>Required approvals: 1 ou 2</td><td>La PR exige des reviews approuvées</td></tr>
+    <tr><td>Dismiss stale approvals</td><td>Un nouveau push invalide les approbations déjà données</td></tr>
+    <tr><td>Require review from Code Owners</td><td>Les propriétaires CODEOWNERS des fichiers touchés doivent approuver</td></tr>
+    <tr><td>Require status checks to pass</td><td>Les checks CI listés (lint, test, build) doivent être verts</td></tr>
+    <tr><td>Require conversation resolution</td><td>Toutes les conversations de review doivent être résolues</td></tr>
+    <tr><td>Block force pushes / Restrict deletions</td><td>Personne ne réécrit ni ne supprime main</td></tr>
+    <tr><td>Require linear history</td><td>Interdit les merge commits — force squash ou rebase merge</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <span class="label">Avertissement</span>
+    <p>Avec « Dismiss stale approvals » activé, chaque push après approbation <strong>remet le compteur de reviews à zéro</strong>. C'est voulu (on n'approuve pas du code qu'on n'a pas vu), mais ça signifie : ne pousse pas de « petit fix cosmétique » sur une PR approuvée juste avant merge sans prévenir — tu viens d'invalider l'approbation et de rebloquer ta PR.</p>
+  </div>
+
+  <h3>Merge queue : pour les mains très fréquentés</h3>
+  <p>Le scénario que la protection classique ne couvre pas : deux PR, toutes deux vertes <em>contre le main d'il y a une heure</em>, mais incompatibles <em>entre elles</em>. La première merge, et la deuxième casse main alors que sa CI était verte. La <strong>merge queue</strong> résout exactement ça : au lieu de merger directement, ta PR entre dans une file, et <cite index="27-1">GitHub crée une branche temporaire — un commit de merge spéculatif — combinant la branche cible, toutes les PR déjà en file devant toi, et ta PR ; la CI tourne contre cette branche, et si tout passe, la branche cible avance</cite>. Chaque PR est donc testée contre <strong>l'état exact que main aura</strong> au moment où elle atterrira.</p>
+
+  <div class="filebar">.github/workflows/ci.yml — rendre la CI compatible merge queue</div>
+  <pre><code><span class="kw">on</span>:
+  <span class="fn">pull_request</span>:        <span class="com"># CI sur les PR</span>
+  <span class="fn">merge_group</span>:         <span class="com"># CI sur les groupes de la merge queue ← indispensable</span></code></pre>
+
+  <div class="callout danger">
+    <span class="label">Danger — le bug de config n°1</span>
+    <p>Si tes workflows ne réagissent qu'à <code>pull_request</code>, les checks requis ne tourneront <strong>jamais</strong> pour les branches temporaires de la queue, et rien ne mergera. Il faut déclarer l'événement <code>merge_group</code>. <cite index="27-1">Les branches temporaires de la merge queue (préfixées gh-readonly-queue) ne déclenchent pas les workflows push, et c'est l'événement merge_group que GitHub a conçu pour ce cas</cite>.</p>
+  </div>
+
+  <p>Quand l'adopter ? <cite index="22-1">Une merge queue est particulièrement utile sur les branches qui reçoivent un nombre relativement élevé de PR mergées chaque jour par des utilisateurs différents</cite> — typiquement à partir de plusieurs dizaines de merges quotidiens. Note aussi que <cite index="22-1">les merge queues sont disponibles sur les dépôts publics d'organisation, et sur les dépôts privés des organisations GitHub Enterprise Cloud</cite> : sur un petit repo privé d'équipe en plan Team, tu n'y auras pas accès — et tu n'en as probablement pas besoin. Sache enfin que <cite index="27-1">la queue amplifie les tests flaky : une PR éjectée pour un test instable force toutes les PR derrière elle à relancer leur CI</cite> — une merge queue exige une CI fiable.</p>
+
+  <div class="callout case">
+    <span class="label">Cas métier</span>
+    <p>Sur ton SaaS de réservation en freelance (toi + parfois un collègue), le bon réglage est : ruleset sur main avec PR obligatoire + 1 review + checks CI + force push bloqué. Pas de merge queue, pas de 2 reviews, pas de signed commits : la protection doit être proportionnée à l'équipe. Sur le monorepo à 30 devs de ton client, en revanche, tu retrouveras tout l'arsenal.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch13">
+  <span class="ch-num">Chapitre 13</span>
+  <h2 class="ct">GitHub Actions : la CI de l'équipe</h2>
+  <hr class="ch-rule">
+  <p class="lead">La CI est le troisième reviewer de chaque PR — celui qui ne fatigue jamais. GitHub Actions est le système de CI/CD intégré à GitHub : des workflows YAML déclenchés par des événements du dépôt. Ce chapitre te rend autonome pour lire, déboguer et écrire le pipeline d'une équipe web.</p>
+
+  <h3>Le vocabulaire en cinq mots</h3>
+  <ul class="body">
+    <li><strong>Workflow</strong> — un fichier YAML dans <code>.github/workflows/</code>, déclenché par des événements.</li>
+    <li><strong>Event</strong> — ce qui déclenche : <code>push</code>, <code>pull_request</code>, <code>merge_group</code>, <code>schedule</code> (cron), <code>workflow_dispatch</code> (bouton manuel)…</li>
+    <li><strong>Job</strong> — un groupe d'étapes exécuté sur un <strong>runner</strong> (une VM, ex. <code>ubuntu-latest</code>). Les jobs tournent en parallèle par défaut.</li>
+    <li><strong>Step</strong> — une commande shell (<code>run:</code>) ou une action réutilisable (<code>uses:</code>).</li>
+    <li><strong>Action</strong> — une brique packagée du marketplace, comme <code>actions/checkout</code> qui clone ton repo dans le runner.</li>
+  </ul>
+
+  <h3>Le pipeline complet d'un projet Next.js/pnpm</h3>
+  <div class="filebar">.github/workflows/ci.yml</div>
+  <pre><code><span class="kw">name</span>: CI
+
+<span class="kw">on</span>:
+  <span class="fn">pull_request</span>:
+    <span class="kw">branches</span>: [main]
+  <span class="fn">merge_group</span>:          <span class="com"># compatible merge queue (chapitre 12)</span>
+
+<span class="com"># Annule les runs obsolètes quand on repousse sur la même PR</span>
+<span class="kw">concurrency</span>:
+  <span class="kw">group</span>: ci-${{ github.ref }}
+  <span class="kw">cancel-in-progress</span>: <span class="num">true</span>
+
+<span class="com"># Permissions minimales par défaut (chapitre 14)</span>
+<span class="kw">permissions</span>:
+  <span class="kw">contents</span>: read
+
+<span class="kw">jobs</span>:
+  <span class="fn">quality</span>:
+    <span class="kw">runs-on</span>: ubuntu-latest
+    <span class="kw">steps</span>:
+      - <span class="kw">uses</span>: <span class="str">actions/checkout@v7</span>
+
+      - <span class="kw">uses</span>: <span class="str">pnpm/action-setup@v4</span>
+
+      - <span class="kw">uses</span>: <span class="str">actions/setup-node@v6</span>
+        <span class="kw">with</span>:
+          <span class="kw">node-version</span>: <span class="num">24</span>
+          <span class="kw">cache</span>: <span class="str">'pnpm'</span>      <span class="com"># cache du store pnpm → installs rapides</span>
+
+      - <span class="kw">run</span>: pnpm install --frozen-lockfile
+      - <span class="kw">run</span>: pnpm lint
+      - <span class="kw">run</span>: pnpm typecheck
+      - <span class="kw">run</span>: pnpm test
+
+  <span class="fn">build</span>:
+    <span class="kw">runs-on</span>: ubuntu-latest
+    <span class="kw">needs</span>: quality        <span class="com"># ne build que si quality est vert</span>
+    <span class="kw">steps</span>:
+      - <span class="kw">uses</span>: <span class="str">actions/checkout@v7</span>
+      - <span class="kw">uses</span>: <span class="str">pnpm/action-setup@v4</span>
+      - <span class="kw">uses</span>: <span class="str">actions/setup-node@v6</span>
+        <span class="kw">with</span>: { <span class="kw">node-version</span>: <span class="num">24</span>, <span class="kw">cache</span>: <span class="str">'pnpm'</span> }
+      - <span class="kw">run</span>: pnpm install --frozen-lockfile
+      - <span class="kw">run</span>: pnpm build</code></pre>
+
+  <div class="callout note">
+    <span class="label">Note — versions vérifiées</span>
+    <p>La version majeure courante de l'action de checkout est <strong>v7</strong>, <cite index="16-1">publiée le 17 juin 2026</cite>. Elle apporte, outre la migration technique, <cite index="11-1">un stockage plus sûr des credentials (dans un fichier séparé sous $RUNNER_TEMP plutôt que dans .git/config)</cite> et surtout un changement de sécurité majeur qu'on détaille au chapitre 14. Si tu vois <code>@v4</code> ou <code>@v3</code> dans un repo, c'est un pipeline qui date — propose la mise à jour.</p>
+  </div>
+
+  <p>Deux détails de ce pipeline valent la peine d'être compris :</p>
+  <ul class="body">
+    <li><code>--frozen-lockfile</code> — en CI, on installe <em>exactement</em> le lockfile ; si <code>package.json</code> et <code>pnpm-lock.yaml</code> divergent, on veut une erreur, pas une résolution silencieuse.</li>
+    <li><code>concurrency</code> + <code>cancel-in-progress</code> — quand tu pousses trois fois en dix minutes, seuls les checks du dernier commit comptent : annuler les runs obsolètes économise des minutes CI (facturées !) et libère la file.</li>
+  </ul>
+
+  <h3>Brancher la CI sur la protection de main</h3>
+  <p>Un workflow qui échoue ne bloque rien par lui-même. Le verrou se ferme dans le <strong>ruleset</strong> : règle « Require status checks to pass », où tu sélectionnes les checks par leur <strong>nom de job</strong> (ici <code>quality</code> et <code>build</code>). À partir de là, le bouton merge reste gris tant que ces jobs ne sont pas verts — c'est le contrat entre la CI et la protection de branche.</p>
+
+  <div class="callout warn">
+    <span class="label">Avertissement</span>
+    <p>Si tu <strong>renommes un job</strong> requis (<code>quality</code> → <code>checks</code>), le ruleset attend toujours l'ancien nom… qui ne se produira plus jamais : toutes les PR se retrouvent bloquées sur un check « Expected ». Toute modification des noms de jobs requis doit être coordonnée avec la mise à jour du ruleset.</p>
+  </div>
+
+  <h3>Déboguer un workflow qui échoue</h3>
+  <ol class="body">
+    <li>Onglet <strong>Checks</strong> de la PR → clique le job rouge → déplie le step en échec. Lis le <em>vrai</em> message d'erreur, pas juste « Process completed with exit code 1 ».</li>
+    <li>Reproduis <strong>en local</strong> : la CI ne fait que lancer tes scripts pnpm. <code>pnpm lint && pnpm typecheck && pnpm test</code> doit échouer pareil chez toi.</li>
+    <li>Échec <em>seulement</em> en CI ? Suspects habituels : variable d'environnement absente, différence de version Node, test dépendant de l'heure ou du réseau, cache corrompu.</li>
+    <li>Depuis le terminal : <code>gh run watch</code> suit le run en direct, <code>gh run view --log-failed</code> n'affiche que les logs des steps échoués (chapitre 17).</li>
+  </ol>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Avant de pousser, lance localement la même séquence que la CI. Un alias <code>pnpm ci-check</code> qui enchaîne lint + typecheck + test t'évite le cycle « push → attendre 4 min → rouge → fix → push » qui agace tout le monde et pollue l'historique de la PR.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch14">
+  <span class="ch-num">Chapitre 14</span>
+  <h2 class="ct">Actions avancées : sécurité et secrets</h2>
+  <hr class="ch-rule">
+  <p class="lead">Un workflow CI exécute du code avec des credentials sur l'infrastructure liée à ton dépôt : c'est une surface d'attaque, et les attaques sur la supply chain via les CI sont devenues un classique. Ce chapitre couvre les quatre réflexes de sécurité que les équipes senior exigent — et le changement majeur introduit par checkout v7 en juin 2026.</p>
+
+  <h3>1. Secrets : jamais dans le code, jamais dans les logs</h3>
+  <p>Les secrets (clés API, tokens de déploiement) se stockent dans <strong>Settings → Secrets and variables → Actions</strong>, et s'injectent par la syntaxe <code>${{ secrets.X }}</code>. GitHub les masque dans les logs, mais ce masquage est de la dernière ligne de défense — pas une autorisation à les manipuler négligemment.</p>
+
+  <div class="filebar">.github/workflows/deploy.yml — extrait</div>
+  <pre><code>      - <span class="kw">name</span>: Deploy
+        <span class="kw">env</span>:
+          <span class="kw">DEPLOY_TOKEN</span>: ${{ secrets.DEPLOY_TOKEN }}   <span class="com"># injecté, jamais écrit en dur</span>
+        <span class="kw">run</span>: pnpm deploy</code></pre>
+
+  <h3>2. Permissions du GITHUB_TOKEN : le minimum vital</h3>
+  <p>Chaque run reçoit un <code>GITHUB_TOKEN</code> automatique dont la portée dépend de la configuration. Le réflexe senior : déclarer explicitement des permissions <strong>minimales</strong> au niveau du workflow, et n'élargir que job par job quand c'est nécessaire.</p>
+
+  <div class="filebar">principe du moindre privilège</div>
+  <pre><code><span class="kw">permissions</span>:
+  <span class="kw">contents</span>: read          <span class="com"># lecture seule par défaut pour tout le workflow</span>
+
+<span class="kw">jobs</span>:
+  <span class="fn">comment-preview</span>:
+    <span class="kw">permissions</span>:
+      <span class="kw">contents</span>: read
+      <span class="kw">pull-requests</span>: write  <span class="com"># élargi uniquement pour CE job (poster un commentaire)</span></code></pre>
+
+  <h3>3. Le piège pull_request_target — et le garde-fou de checkout v7</h3>
+  <p>C'est LA vulnérabilité célèbre des workflows GitHub, surnommée <strong>« pwn request »</strong>. Le déclencheur <code>pull_request</code> classique est sûr avec les forks : le code du fork tourne sans secrets et avec un token en lecture seule. Mais le déclencheur <code>pull_request_target</code>, lui, <cite index="14-1">s'exécute dans le contexte de la branche par défaut du dépôt de base, ce qui expose potentiellement les secrets et un GITHUB_TOKEN privilégié en lecture-écriture</cite>. <cite index="14-1">Le danger surgit quand pull_request_target est combiné avec actions/checkout pour télécharger et exécuter du code soumis par un fork non fiable</cite> : l'attaquant ouvre une PR depuis un fork, ton workflow privilégié exécute <em>son</em> code, et tes secrets s'exfiltrent.</p>
+  <p>GitHub a fini par attaquer le problème à la racine : <cite index="15-1">checkout refuse désormais par défaut de récupérer le code d'une PR de fork quand le workflow est déclenché par pull_request_target ou workflow_run, et il faut explicitement opter pour ce comportement risqué avec allow-unsafe-pr-checkout: true</cite>. <cite index="14-1">Ce comportement est effectif depuis le 18 juin 2026 dans la dernière version, avec un backport prévu vers les versions majeures encore supportées</cite>.</p>
+
+  <div class="callout danger">
+    <span class="label">Danger</span>
+    <p>Si tu vois <code>pull_request_target</code> + un checkout de la PR dans un workflow, considère-le comme suspect jusqu'à preuve du contraire. La bonne question à poser : « ce workflow a-t-il <em>vraiment</em> besoin de privilèges élevés ? » <cite index="14-1">La recommandation officielle est de basculer vers pull_request si le workflow n'exige pas de permissions élevées ni de secrets</cite>. Et ne mets <strong>jamais</strong> <code>allow-unsafe-pr-checkout: true</code> pour « faire passer la CI » sans comprendre ce que tu ouvres.</p>
+  </div>
+
+  <h3>4. Épingler les actions tierces</h3>
+  <p>Quand tu écris <code>uses: super-action/deploy@v3</code>, tu fais confiance au tag <code>v3</code>… qui est <em>mutable</em> : son mainteneur (ou un attaquant qui compromet son compte) peut le faire pointer vers du code malveillant demain. La parade des équipes exigeantes : <strong>épingler par SHA de commit</strong>, immuable par nature.</p>
+
+  <div class="filebar">pinning par SHA</div>
+  <pre><code><span class="com"># ⚠️ tag mutable — confiance permanente dans le mainteneur</span>
+- <span class="kw">uses</span>: <span class="str">super-action/deploy@v3</span>
+
+<span class="com"># ✅ SHA immuable — le commentaire garde la version lisible</span>
+- <span class="kw">uses</span>: <span class="str">super-action/deploy@8f4b7f84864484a7bf31766abe9204da3cbe65b3</span> <span class="com"># v3.1.2</span></code></pre>
+
+  <p>Dependabot (chapitre 16) sait mettre à jour les SHA épinglés automatiquement — sécurité et fraîcheur ne sont pas incompatibles. Beaucoup d'équipes épinglent au moins toutes les actions <em>non officielles</em> (hors <code>actions/*</code>).</p>
+
+  <h3>Environments : le sas avant la production</h3>
+  <p>Les <strong>environments</strong> (Settings → Environments) attachent aux déploiements des secrets dédiés et des règles : reviewers obligatoires avant déploiement, restriction aux branches autorisées, délai d'attente. Le pattern type : l'environnement <code>production</code> exige l'approbation manuelle d'un lead — le job de déploiement se met en pause jusqu'au clic.</p>
+
+  <div class="callout case">
+    <span class="label">Cas métier</span>
+    <p>Ton client te demande d'ajouter le déploiement automatique de son app de réservation. Setup pro : environnement <code>preview</code> (déploiement auto de chaque PR), environnement <code>production</code> (déclenché au merge sur main, secret de déploiement dédié, approbation requise). Les secrets de prod ne sont accessibles qu'aux jobs ciblant l'environnement de prod — une PR malveillante ne peut pas les toucher.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch15">
+  <span class="ch-num">Chapitre 15</span>
+  <h2 class="ct">Issues, Projects et organisation</h2>
+  <hr class="ch-rule">
+  <p class="lead">Le code raconte le « comment » ; les issues racontent le « pourquoi » et le « quoi reste-t-il à faire ». Dans une équipe senior, le tracker n'est pas une corvée administrative : c'est la mémoire du projet et le point d'entrée de tout travail. Ton intégration passe par ta capacité à t'y insérer proprement.</p>
+
+  <h3>Écrire une issue qui sera traitée</h3>
+  <p>Une issue de bug utile contient : le <strong>comportement observé</strong>, le <strong>comportement attendu</strong>, les <strong>étapes de reproduction</strong>, et l'<strong>environnement</strong> (navigateur, version, compte de test). Une issue de fonctionnalité contient : le <strong>problème utilisateur</strong> (pas la solution technique d'emblée), et les <strong>critères d'acceptation</strong> — la liste vérifiable de ce qui doit être vrai pour fermer l'issue.</p>
+
+  <div class="filebar">exemple — issue de bug bien formée</div>
+  <pre><code>Titre : [Booking] Double réservation possible sur le même créneau
+
+## Observé
+Deux clients peuvent réserver 10h-11h le même jour si leurs
+requêtes partent à moins de ~2s d'intervalle.
+
+## Attendu
+Le second doit recevoir une erreur "créneau indisponible".
+
+## Reproduction
+1. Ouvrir /reservation dans deux navigateurs
+2. Sélectionner le même créneau dans les deux
+3. Valider les deux en moins de 2 secondes
+
+## Piste
+Probable race condition — pas de contrainte d'unicité
+sur (resourceId, startAt) dans le schéma Prisma.</code></pre>
+
+  <h3>Le triage : labels, milestones, assignation</h3>
+  <ul class="body">
+    <li><strong>Labels</strong> — deux axes qui se combinent : la nature (<code>bug</code>, <code>feature</code>, <code>tech-debt</code>) et la priorité (<code>P0</code> critique → <code>P3</code> un jour peut-être). Un système de labels efficace est petit et discipliné ; 60 labels dont 40 jamais utilisés, c'est du bruit.</li>
+    <li><strong>Milestones</strong> — regroupent les issues d'une échéance (« Sprint 12 », « v2.0 ») avec une barre de progression.</li>
+    <li><strong>Assignation</strong> — une issue assignée = quelqu'un s'y est engagé. Réflexe d'équipe : <strong>s'auto-assigner avant de commencer</strong>, pour que personne ne travaille en double.</li>
+  </ul>
+
+  <h3>Le fil d'or : issue → branche → PR → merge</h3>
+  <p>La traçabilité complète, telle que la pratiquent les équipes rigoureuses :</p>
+  <ol class="body">
+    <li>Le travail part d'une <strong>issue</strong> (#142), discutée et priorisée.</li>
+    <li>La branche la référence : <code>feat/142-calendrier-dispo</code>. Bonus : le bouton « Create a branch » de l'issue fait le lien automatiquement.</li>
+    <li>La PR déclare <code>Closes #142</code> : les deux objets se lient, chacun pointe vers l'autre.</li>
+    <li>Au merge, l'issue <strong>se ferme automatiquement</strong> et l'historique complet — décision, discussion, code, review — reste navigable pour toujours.</li>
+  </ol>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Dans six mois, quelqu'un fera <code>git blame</code> sur ce code, remontera au commit de squash, ouvrira la PR liée, et lira l'issue d'origine. Ce chemin — code → commit → PR → issue — est la <strong>machine à remonter le temps</strong> des équipes senior. Chaque maillon que tu soignes aujourd'hui est un service rendu à celui qui déboguera demain. (Souvent : toi.)</p>
+  </div>
+
+  <h3>Projects : le tableau de bord</h3>
+  <p>GitHub <strong>Projects</strong> agrège issues et PR de plusieurs dépôts dans des vues configurables — tableau kanban (Todo / In progress / In review / Done), table triable, roadmap chronologique — enrichies de <strong>champs personnalisés</strong> (estimation, sprint, priorité). Les workflows intégrés automatisent les transitions : une issue ajoutée arrive dans Todo, une PR mergée passe en Done.</p>
+  <p>Ce que l'équipe attend de toi au quotidien : que ta carte reflète la réalité. Tu commences ? <em>In progress</em>. Tu ouvres la PR ? <em>In review</em> (souvent automatique). Tu es bloqué ? Dis-le sur la carte. Le daily standup de l'équipe se lit sur ce tableau — une carte à jour, c'est du reporting gratuit.</p>
+
+  <div class="callout note">
+    <span class="label">Note</span>
+    <p>Pour les discussions ouvertes qui ne sont pas encore du travail actionnable (« faut-il migrer vers Postgres 17 ? »), beaucoup d'équipes utilisent <strong>GitHub Discussions</strong> plutôt que des issues. Règle simple : une issue = actionnable et fermable ; une discussion = exploratoire.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch16">
+  <span class="ch-num">Chapitre 16</span>
+  <h2 class="ct">Releases, tags et versioning</h2>
+  <hr class="ch-rule">
+  <p class="lead">Merger dans main, c'est intégrer ; publier une version, c'est s'engager. Tags, SemVer et GitHub Releases forment le vocabulaire commun entre l'équipe, ses utilisateurs et ses outils — et si tu as suivi les Conventional Commits du chapitre 7, la moitié du travail est déjà automatisable.</p>
+
+  <h3>SemVer : le contrat en trois nombres</h3>
+  <p>Le versionnage sémantique — <code>MAJOR.MINOR.PATCH</code> — encode une promesse :</p>
+  <table>
+    <tr><th>Incrément</th><th>Signification</th><th>Exemple</th><th>Commit associé</th></tr>
+    <tr><td><strong>MAJOR</strong> (2.4.1 → 3.0.0)</td><td>Rupture de compatibilité</td><td>Endpoint renommé, API supprimée</td><td><code>feat!:</code> / <code>BREAKING CHANGE</code></td></tr>
+    <tr><td><strong>MINOR</strong> (2.4.1 → 2.5.0)</td><td>Nouveauté rétrocompatible</td><td>Nouveau paramètre optionnel</td><td><code>feat:</code></td></tr>
+    <tr><td><strong>PATCH</strong> (2.4.1 → 2.4.2)</td><td>Correction rétrocompatible</td><td>Bug fixé</td><td><code>fix:</code></td></tr>
+  </table>
+  <p>Tu vois la correspondance : un historique en Conventional Commits permet de <strong>calculer</strong> la prochaine version au lieu de la débattre. C'est exactement ce que font les outils comme semantic-release ou release-please.</p>
+
+  <h3>Tags : marquer le commit exact</h3>
+  <p>Un tag est une étiquette permanente sur un commit précis. Pour les versions, on utilise toujours des tags <strong>annotés</strong> (avec auteur, date et message — les tags légers ne sont que des pointeurs nus) :</p>
+
+  <div class="filebar">terminal</div>
+  <pre><code><span class="com"># Créer un tag annoté sur le commit courant de main</span>
+git tag -a v2.5.0 -m <span class="str">"Release 2.5.0 — calendrier de disponibilités"</span>
+
+<span class="com"># Les tags ne partent PAS avec un push normal — il faut l'expliciter</span>
+git push origin v2.5.0
+
+<span class="com"># Revenir voir le code exact d'une version en production</span>
+git switch --detach v2.4.1</code></pre>
+
+  <div class="callout warn">
+    <span class="label">Avertissement</span>
+    <p>Un tag publié est <strong>immuable par convention</strong> : si la v2.5.0 est cassée, on ne déplace pas le tag, on publie une v2.5.1. Déplacer un tag déjà distribué crée deux réalités pour le même nom de version — le genre de bug de confiance dont on ne se remet pas. Les rulesets peuvent d'ailleurs protéger les tags <code>v*</code> contre la suppression et le déplacement (chapitre 12).</p>
+  </div>
+
+  <h3>GitHub Releases : le tag habillé pour le public</h3>
+  <p>Une <strong>Release</strong> attache à un tag une page de notes de version, des binaires éventuels, et une entrée dans le flux du dépôt. Le bouton <em>Generate release notes</em> compile automatiquement les PR mergées depuis la dernière release, groupées par catégorie et avec crédit aux contributeurs — encore un dividende des titres de PR en Conventional Commits.</p>
+
+  <div class="filebar">terminal — release en une commande (gh CLI)</div>
+  <pre><code>gh release create v2.5.0 --generate-notes</code></pre>
+
+  <h3>Dependabot : les mises à jour qui arrivent toutes seules</h3>
+  <p>Dependabot ouvre automatiquement des PR pour mettre à jour tes dépendances — les alertes de sécurité d'un côté, les montées de version de routine de l'autre. Configuration minimale :</p>
+
+  <div class="filebar">.github/dependabot.yml</div>
+  <pre><code><span class="kw">version</span>: <span class="num">2</span>
+<span class="kw">updates</span>:
+  - <span class="kw">package-ecosystem</span>: <span class="str">"npm"</span>
+    <span class="kw">directory</span>: <span class="str">"/"</span>
+    <span class="kw">schedule</span>: { <span class="kw">interval</span>: <span class="str">"weekly"</span> }
+    <span class="kw">groups</span>:                 <span class="com"># regrouper les mineures en une seule PR</span>
+      <span class="fn">minor-and-patch</span>:
+        <span class="kw">update-types</span>: [<span class="str">"minor"</span>, <span class="str">"patch"</span>]
+
+  - <span class="kw">package-ecosystem</span>: <span class="str">"github-actions"</span>   <span class="com"># met aussi à jour les actions (et leurs SHA épinglés)</span>
+    <span class="kw">directory</span>: <span class="str">"/"</span>
+    <span class="kw">schedule</span>: { <span class="kw">interval</span>: <span class="str">"weekly"</span> }</code></pre>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Sans le <code>groups</code>, Dependabot ouvre une PR <em>par dépendance</em> et noie l'équipe le lundi matin. Grouper les minor/patch en une PR hebdomadaire, que la CI valide et qu'un humain merge en 30 secondes, c'est le réglage qui fait la différence entre « Dependabot nous aide » et « on a mis Dependabot en sourdine ».</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch17">
+  <span class="ch-num">Chapitre 17</span>
+  <h2 class="ct">gh : GitHub dans le terminal</h2>
+  <hr class="ch-rule">
+  <p class="lead">Le CLI officiel <code>gh</code> ramène les PR, issues, runs CI et releases dans ton terminal — là où tu passes déjà ta journée. Au-delà du confort, c'est un multiplicateur de vitesse : le cycle branche → PR → review → merge tient en quatre commandes, sans jamais toucher la souris.</p>
+
+  <h3>Installation et connexion</h3>
+  <div class="filebar">terminal</div>
+  <pre><code><span class="com"># Windows (ton cas) / macOS / Linux</span>
+winget install GitHub.cli
+<span class="com"># brew install gh   |   apt install gh</span>
+
+gh auth login    <span class="com"># suivre l'assistant — configure aussi l'auth Git HTTPS</span></code></pre>
+
+  <h3>La journée type en CLI</h3>
+  <div class="filebar">terminal — du ticket au merge sans quitter le shell</div>
+  <pre><code><span class="com"># Voir les issues qui me sont assignées</span>
+gh issue list --assignee @me
+
+<span class="com"># Ouvrir la PR depuis ma branche (mode interactif : titre, corps, draft…)</span>
+gh pr create --draft --fill
+
+<span class="com"># Suivre la CI en direct sur mon dernier push</span>
+gh run watch
+
+<span class="com"># Voir uniquement les logs des steps en échec</span>
+gh run view --log-failed
+
+<span class="com"># Passer la PR en "prête pour review"</span>
+gh pr ready
+
+<span class="com"># Où en sont mes PR et celles qui m'attendent en review ?</span>
+gh pr status
+
+<span class="com"># Récupérer LOCALEMENT la PR #87 d'un collègue pour la tester</span>
+gh pr checkout 87
+
+<span class="com"># Reviewer depuis le terminal</span>
+gh pr review 87 --approve --body <span class="str">"LGTM — testé en local, RAS"</span>
+
+<span class="com"># Merger en squash et supprimer la branche</span>
+gh pr merge 87 --squash --delete-branch</code></pre>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p><code>gh pr checkout 87</code> est la commande la plus sous-cotée du CLI : elle récupère la branche de n'importe quelle PR (même depuis un fork) et te place dessus. Tester réellement le code qu'on review — plutôt que le lire en diagonale dans le diff — est une marque de reviewer sérieux.</p>
+  </div>
+
+  <p>Détail utile pour les repos protégés : <cite index="23-1">quand la branche cible exige une merge queue, gh pr merge ajoute la PR à la file si les checks requis sont passés, et active l'auto-merge sinon</cite> — le CLI s'adapte tout seul à la protection du repo.</p>
+
+  <h3>Alias : tailler l'outil à sa main</h3>
+  <div class="filebar">terminal</div>
+  <pre><code><span class="com"># Mes PR ouvertes</span>
+gh alias set mine <span class="str">'pr list --author @me'</span>
+
+<span class="com"># Ce qui attend MA review</span>
+gh alias set reviews <span class="str">'pr list --search "review-requested:@me"'</span>
+
+gh mine
+gh reviews</code></pre>
+
+  <h3>gh api : la porte vers tout le reste</h3>
+  <p>Quand une fonctionnalité n'a pas de commande dédiée, <code>gh api</code> appelle l'API REST de GitHub avec ton authentification déjà en place. C'est aussi l'outil des scripts d'équipe — par exemple pour versionner la configuration des rulesets dans un repo d'infra et l'appliquer de façon reproductible :</p>
+
+  <div class="filebar">terminal</div>
+  <pre><code><span class="com"># Lister les rulesets du repo courant</span>
+gh api repos/{owner}/{repo}/rulesets
+
+<span class="com"># Appliquer un ruleset versionné en JSON (pattern infra-as-code)</span>
+gh api --method POST repos/{owner}/{repo}/rulesets --input ruleset-main.json</code></pre>
+
+  <div class="callout note">
+    <span class="label">Note</span>
+    <p>L'écosystème s'étend par des <strong>extensions</strong> (<code>gh extension install …</code>) : c'est par ce mécanisme que GitHub distribue gh-stack pour les stacked PRs (chapitre 8), et tu en trouveras pour les dashboards (<code>gh-dash</code>), la gestion de notifications, etc.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+
+<section class="chapter" id="ch18">
+  <span class="ch-num">Chapitre 18</span>
+  <h2 class="ct">Git dans VS Code</h2>
+  <hr class="ch-rule">
+  <p class="lead">Le terminal t'a appris à <em>comprendre</em> Git ; VS Code te fait aller <em>vite</em>. L'éditeur intègre nativement le staging visuel, les diffs, un excellent éditeur de conflits à trois voies, et — via deux extensions — la review de PR sans quitter l'éditeur. Ce chapitre fait le tour de ce qui vaut vraiment le coup, en gardant un principe : chaque bouton de l'interface exécute une commande Git que tu connais déjà.</p>
+
+  <h3>La vue Source Control : le staging visuel</h3>
+  <p>L'icône de branche dans la barre latérale (<code>Ctrl+Shift+G</code>) ouvre la vue Source Control. Tu y retrouves exactement le modèle du chapitre 4, en version cliquable :</p>
+  <ul class="body">
+    <li><strong>Changes</strong> — tes modifications non stagées. Le <code>+</code> sur un fichier = <code>git add</code> ; l'icône de flèche inversée = <code>git restore</code> (⚠️ destructif, comme en terminal).</li>
+    <li><strong>Staged Changes</strong> — ce qui partira au prochain commit. Le <code>−</code> = <code>git restore --staged</code>.</li>
+    <li><strong>La zone de message + le bouton Commit</strong> — <code>git commit</code>. Astuce : <code>Ctrl+Entrée</code> dans la zone de message committe directement.</li>
+  </ul>
+  <p>Mieux encore : en ouvrant le diff d'un fichier, tu peux stager <strong>une sélection de lignes</strong> (clic droit → <em>Stage Selected Ranges</em>). C'est l'équivalent visuel de <code>git add -p</code> — et honnêtement plus confortable : les commits atomiques du chapitre 7 deviennent triviaux.</p>
+
+  <div class="callout warn">
+    <span class="label">Avertissement</span>
+    <p>Le bouton <strong>Discard Changes</strong> jette définitivement les modifications non commitées, exactement comme <code>git restore</code>. VS Code demande confirmation — lis la boîte de dialogue avant de cliquer par réflexe.</p>
+  </div>
+
+  <h3>Diffs, Timeline et barre de statut</h3>
+  <ul class="body">
+    <li><strong>Le diff côte à côte</strong> — cliquer un fichier modifié ouvre la comparaison avant/après. Les liserés colorés dans la gouttière de l'éditeur (bleu = modifié, vert = ajouté) montrent les changements en continu pendant que tu codes.</li>
+    <li><strong>La Timeline</strong> — en bas de l'explorateur de fichiers, l'historique du fichier ouvert : chaque commit qui l'a touché, cliquable pour voir le diff. C'est <code>git log -p -- fichier</code> en un clic.</li>
+    <li><strong>La barre de statut</strong> — en bas à gauche, le nom de la branche courante : cliquer ouvre le sélecteur (changer de branche, en créer une = <code>git switch</code> / <code>-c</code>). À côté, l'indicateur de synchronisation <code>↓1 ↑2</code> (1 commit à tirer, 2 à pousser) — le <code>git status -sb</code> permanent.</li>
+  </ul>
+
+  <div class="callout tip">
+    <span class="label">Astuce — apprendre en regardant</span>
+    <p>Panneau <em>Output</em> → canal <strong>Git</strong> : VS Code y journalise chaque commande Git qu'il exécute pour toi. C'est le meilleur pont entre l'interface et le terminal — tu cliques, tu lis la commande correspondante, et les deux mondes se rejoignent.</p>
+  </div>
+
+  <h3>Le Merge Editor : les conflits à trois voies</h3>
+  <p>Quand un merge ou un rebase s'arrête en conflit, les fichiers concernés apparaissent dans Source Control sous <strong>Merge Changes</strong>, avec un bouton <em>Resolve in Merge Editor</em>. L'éditeur s'ouvre en trois panneaux :</p>
+  <ul class="body">
+    <li><strong>Incoming</strong> (en haut à gauche) et <strong>Current</strong> (en haut à droite) — les deux versions en présence, avec au-dessus de chaque bloc en conflit les boutons <em>Accept Incoming</em>, <em>Accept Current</em>, <em>Accept Combination</em>.</li>
+    <li><strong>Result</strong> (en bas) — le résultat, librement éditable : tu peux accepter un côté puis retoucher à la main, ce qui est le cas réel le plus fréquent (cf. l'exemple TVA du chapitre 11).</li>
+  </ul>
+  <p>Une fois tous les blocs traités : <strong>Complete Merge</strong> — équivalent de <code>git add fichier</code>. Il reste à finaliser l'opération dans le terminal ou via Source Control (<code>git rebase --continue</code> / commit de merge).</p>
+
+  <div class="callout danger">
+    <span class="label">Danger</span>
+    <p>Le Merge Editor rend la résolution <em>facile</em> — pas <em>juste</em>. « Accept Current » sur tous les blocs pour que ça passe, c'est écraser le travail d'un collègue en trois clics. Et l'inversion ours/theirs du rebase (chapitre 11) s'applique ici aussi : en plein rebase, « Current » correspond à main, pas à ta branche. La méthode du chapitre 11 — comprendre les deux intentions, puis tester — reste la loi ; VS Code n'en est que le pinceau.</p>
+  </div>
+
+  <h3>Les deux extensions qui changent la donne</h3>
+  <h4>GitLens</h4>
+  <p>L'extension Git la plus installée, et pour de bonnes raisons : <strong>blame en ligne</strong> (l'auteur et le commit de la ligne courante affichés en filigrane — <code>git blame</code> permanent et discret), navigation dans l'historique d'un fichier ou d'une ligne, comparaison de branches, graphe de commits. Une partie des fonctions avancées est payante, mais le cœur gratuit suffit largement.</p>
+  <h4>GitHub Pull Requests</h4>
+  <p>L'extension officielle GitHub ramène les chapitres 8 et 9 dans l'éditeur : lister les PR, faire un checkout de la branche d'une PR en un clic (l'équivalent de <code>gh pr checkout</code>), lire le diff fichier par fichier, <strong>commenter, approuver ou demander des changements</strong> directement — avec le code navigable et exécutable sous les yeux, ce qui est précisément la marque du reviewer sérieux du chapitre 9. Elle gère aussi les issues (les lister, créer une branche depuis une issue).</p>
+
+  <h3>Trois réglages qui valent la peine</h3>
+  <div class="filebar">settings.json — extrait</div>
+  <pre><code>{
+  <span class="str">"git.autofetch"</span>: <span class="num">true</span>,           <span class="com">// git fetch automatique périodique —</span>
+                                    <span class="com">// l'indicateur ↓↑ reste fiable</span>
+  <span class="str">"git.enableSmartCommit"</span>: <span class="num">true</span>,   <span class="com">// commit sans staging explicite =</span>
+                                    <span class="com">// committe tout (pratique en solo)</span>
+  <span class="str">"git.confirmSync"</span>: <span class="num">false</span>          <span class="com">// pas de popup à chaque sync</span>
+}</code></pre>
+
+  <div class="callout note">
+    <span class="label">Note — où placer le curseur terminal/éditeur</span>
+    <p>Mon partage des tâches, après des années des deux : <strong>VS Code</strong> pour le staging fin, les diffs, les conflits et la review de PR ; <strong>le terminal</strong> pour le rebase interactif, le reflog, les opérations inhabituelles — et pour tout ce que tu ne comprends pas encore, car l'interface masque la mécanique. Si un bouton VS Code te surprend, rejoue l'opération en terminal une fois : tu sauras <em>pourquoi</em> il fait ce qu'il fait.</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch19">
+  <span class="ch-num">Chapitre 19</span>
+  <h2 class="ct">Survivre en équipe senior : réflexes et situations de crise</h2>
+  <hr class="ch-rule">
+  <p class="lead">Dernier chapitre, le plus humain : l'étiquette qui te fera adopter par l'équipe, les procédures d'urgence quand quelque chose tourne mal, les anti-patterns qui trahissent le manque d'expérience — puis les cheat sheets qui condensent tout le cours.</p>
+
+  <h3>L'étiquette du bon coéquipier</h3>
+  <ul class="body">
+    <li><strong>Pose tes questions après avoir cherché</strong> — 15-20 minutes de recherche sérieuse (CONTRIBUTING, historique des PR, issues fermées), puis demande <em>avec le contexte de ce que tu as déjà tenté</em>. C'est le juste milieu entre « demande tout » et « bloque trois jours en silence ».</li>
+    <li><strong>Review les autres autant qu'on te review</strong> — la review n'est pas réservée aux seniors. Même junior, tu peux vérifier, tester localement (<code>gh pr checkout</code>), poser des questions. On apprend plus en reviewant qu'en étant reviewé.</li>
+    <li><strong>Signale tôt</strong> — un blocage annoncé au bout de deux heures est un non-événement ; le même blocage découvert au bout de trois jours est un problème d'équipe. Le daily et la carte Projects existent pour ça.</li>
+    <li><strong>Ne merge jamais la PR de quelqu'un d'autre</strong> sans accord explicite, même verte, même « évidente ».</li>
+    <li><strong>Respecte le rythme des fuseaux et des focus</strong> — une review peut attendre quelques heures ; le ping direct est pour ce qui bloque vraiment.</li>
+  </ul>
+
+  <h3>Annuler des changements : les trois outils, et lequel choisir</h3>
+  <table>
+    <tr><th>Outil</th><th>Ce qu'il fait</th><th>Sur du partagé ?</th></tr>
+    <tr><td><code>git revert abc123</code></td><td>Crée un <strong>nouveau commit</strong> qui inverse abc123 — l'historique reste intact</td><td class="cg">✅ Oui — c'est LA méthode</td></tr>
+    <tr><td><code>git reset</code></td><td>Déplace la branche en arrière — les commits « disparaissent »</td><td class="cb">❌ Jamais (réécriture d'historique)</td></tr>
+    <tr><td><code>git reflog</code></td><td>Le journal de bord de tous les états passés — la bouée de sauvetage</td><td>Lecture seule, toujours OK</td></tr>
+  </table>
+
+  <div class="filebar">terminal — les trois situations classiques</div>
+  <pre><code><span class="com"># SITUATION 1 : un commit mergé sur main casse la prod</span>
+git revert abc123            <span class="com"># nouveau commit inverse, PR express, merge</span>
+<span class="com"># Une PR squashée = UN commit à revert. Merci le squash (ch. 10).</span>
+
+<span class="com"># SITUATION 2 : "j'ai tout cassé en local" (rebase raté, reset trop loin)</span>
+git reflog                   <span class="com"># liste tous les états récents de HEAD</span>
+<span class="com"># abc9f12 HEAD@{2}: commit: feat(booking): calendrier ← l'état d'avant le drame</span>
+git reset --hard HEAD@{2}    <span class="com"># retour à cet état. Rien n'était perdu.</span>
+
+<span class="com"># SITUATION 3 : commit sur la mauvaise branche (main locale au lieu d'une feature)</span>
+git branch feat/mon-travail  <span class="com"># sauvegarde le commit sur une nouvelle branche</span>
+git reset --hard origin/main <span class="com"># remet main locale au niveau du distant</span>
+git switch feat/mon-travail  <span class="com"># et on continue proprement</span></code></pre>
+
+  <div class="callout tip">
+    <span class="label">Astuce</span>
+    <p>Grave cette phrase : <strong>un commit, même « supprimé », reste récupérable via <code>git reflog</code> pendant des semaines</strong>. La vraie perte de travail en Git est très difficile à accomplir — la panique est presque toujours plus grave que le problème.</p>
+  </div>
+
+  <h3>Alerte rouge : un secret a été commité</h3>
+  <div class="callout danger">
+    <span class="label">Danger — procédure immédiate</span>
+    <p><strong>1. Révoque le secret maintenant</strong> — c'est l'étape qui compte. Une clé poussée sur GitHub doit être considérée comme compromise dans la minute (des bots scannent les commits publics en continu). <strong>2. Génère une nouvelle clé</strong> et mets à jour les environnements. <strong>3. Préviens l'équipe</strong> — sans honte : ça arrive à tout le monde, et le cacher est la seule vraie faute. <strong>4. Ensuite seulement</strong>, nettoie l'historique si l'équipe le décide (BFG / git-filter-repo + force push coordonné). Le nettoyage est cosmétique ; la révocation est la sécurité.</p>
+  </div>
+
+  <h3>Les anti-patterns qui te grillent</h3>
+  <table>
+    <tr><th>Anti-pattern</th><th>Pourquoi c'est grave</th><th>À la place</th></tr>
+    <tr><td>Push direct sur main</td><td>Contourne review et CI</td><td>Branche + PR, toujours</td></tr>
+    <tr><td><code>git push --force</code> sur du partagé</td><td>Détruit le travail des autres</td><td><code>--force-with-lease</code>, et jamais sur main</td></tr>
+    <tr><td>PR de 2 000 lignes</td><td>Inreviewable → bugs qui passent</td><td>Découper (ch. 8)</td></tr>
+    <tr><td>Commits <code>wip</code> / <code>fix2</code> mergés</td><td>Historique inexploitable</td><td>Conventional Commits + nettoyage (ch. 7)</td></tr>
+    <tr><td>« Ça marche chez moi » en réponse à la CI</td><td>La CI est la référence, pas ta machine</td><td>Reproduire l'environnement CI, chercher la différence</td></tr>
+    <tr><td>Merger avec des conversations non résolues</td><td>Signale du mépris pour la review</td><td>Répondre à tout, résoudre, re-request</td></tr>
+    <tr><td>Secrets dans le code « temporairement »</td><td>Un secret commité est compromis</td><td>.env ignoré + secrets GitHub (ch. 14)</td></tr>
+    <tr><td>S'approprier une issue déjà assignée</td><td>Travail en double, friction</td><td>Commenter et se coordonner d'abord</td></tr>
+  </table>
+
+  <h3>L'arbre de décision du quotidien</h3>
+  <div class="kicker">
+    <h4>« Je veux modifier du code » — le chemin complet</h4>
+    <p>Une issue existe ? → sinon, en créer une (ou vérifier que c'est trivial) → s'assigner → <code>git switch main &amp;&amp; git pull</code> → brancher <code>feat/142-…</code> → commits atomiques Conventional → <code>pnpm lint &amp;&amp; test</code> en local → push → PR draft tôt, ready quand c'est prêt (<code>Closes #142</code>) → CI verte → review : répondre à tout, corriger en fixups, re-request → rebase sur main si conflit (<code>--force-with-lease</code>) → squash merge → supprimer la branche → vérifier la carte Projects. <strong>C'est ce cycle, répété proprement, qui construit ta réputation.</strong></p>
+  </div>
+
+  
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+<section class="chapter" id="ch20">
+  <span class="ch-num">Chapitre 20</span>
+  <h2 class="ct">Cheat sheets et remarques finales</h2>
+  <hr class="ch-rule">
+  <p class="lead">Tout le cours condensé en cinq aide-mémoire à garder sous la main — imprime-les, épingle-les, reviens-y jusqu'à ce que tes doigts les connaissent. Puis quelques remarques pour la route.</p>
+
+<h3>Cheat sheet 1 — Git en équipe</h3>
+  <div class="filebar">aide-mémoire — commandes du quotidien</div>
+  <pre><code><span class="com"># ── Démarrer ──────────────────────────────────────────────</span>
+git switch main && git pull            <span class="com"># toujours partir à jour</span>
+git switch -c feat/142-ma-feature      <span class="com"># brancher</span>
+
+<span class="com"># ── Committer proprement ──────────────────────────────────</span>
+git add -p                             <span class="com"># stager bloc par bloc (commits atomiques)</span>
+git commit -m "feat(scope): message"   <span class="com"># Conventional Commits</span>
+git commit --amend --no-edit           <span class="com"># corriger le dernier commit (local !)</span>
+git commit --fixup abc123              <span class="com"># correction ciblée pendant review</span>
+git rebase -i --autosquash main        <span class="com"># ranger les fixups</span>
+
+<span class="com"># ── Synchroniser ──────────────────────────────────────────</span>
+git fetch origin                       <span class="com"># rafraîchir (sans risque)</span>
+git rebase origin/main                 <span class="com"># mettre sa branche à jour</span>
+git push --force-with-lease            <span class="com"># après rebase — JAMAIS --force nu</span>
+git rebase --abort                     <span class="com"># sortie de secours</span>
+
+<span class="com"># ── Réparer ───────────────────────────────────────────────</span>
+git revert abc123                      <span class="com"># annuler sur du partagé (seule méthode)</span>
+git reflog                             <span class="com"># retrouver n'importe quel état perdu</span>
+git reset --hard HEAD@{n}              <span class="com"># y revenir (local uniquement)</span></code></pre>
+
+  <h3>Cheat sheet 2 — gh CLI</h3>
+  <div class="filebar">aide-mémoire — GitHub au terminal</div>
+  <pre><code>gh pr create --draft --fill            <span class="com"># ouvrir la PR tôt</span>
+gh pr ready                            <span class="com"># prête pour review</span>
+gh pr status                           <span class="com"># mes PR + celles qui m'attendent</span>
+gh pr checkout 87                      <span class="com"># tester la PR d'un collègue en local</span>
+gh pr review 87 --approve              <span class="com"># reviewer</span>
+gh pr merge 87 --squash --delete-branch
+gh run watch                           <span class="com"># CI en direct</span>
+gh run view --log-failed               <span class="com"># logs des steps rouges uniquement</span>
+gh issue list --assignee @me
+gh release create v2.5.0 --generate-notes</code></pre>
+
+  <h3>Cheat sheet 3 — configuration d'un repo d'équipe</h3>
+  <div class="filebar">aide-mémoire — checklist de mise en place</div>
+  <pre><code><span class="com"># Fichiers de gouvernance</span>
+README.md · CONTRIBUTING.md · LICENSE · .env.example
+.github/CODEOWNERS · .github/PULL_REQUEST_TEMPLATE.md
+.github/ISSUE_TEMPLATE/*.yml · .github/dependabot.yml
+
+<span class="com"># Ruleset sur main (Settings → Rules → Rulesets)</span>
+✅ Require pull request (1-2 approvals)
+✅ Dismiss stale approvals
+✅ Require status checks (quality, build)
+✅ Require conversation resolution
+✅ Block force pushes · Restrict deletions
+(+ Require merge queue si gros trafic — événement merge_group en CI !)
+
+<span class="com"># CI (.github/workflows/ci.yml)</span>
+on: pull_request + merge_group
+permissions: contents: read
+actions/checkout@v7 · setup-node cache pnpm · --frozen-lockfile
+concurrency + cancel-in-progress
+Actions tierces épinglées par SHA</code></pre>
+
+
+  <h3>Cheat sheet 4 — Résolution de conflits</h3>
+  <div class="filebar">aide-mémoire — quand ça coince (chapitre 11)</div>
+  <pre><code><span class="com"># ── Diagnostic ────────────────────────────────────────────</span>
+git status                             <span class="com"># fichiers "both modified"</span>
+git diff                               <span class="com"># zones en conflit uniquement</span>
+
+<span class="com"># ── Résoudre ──────────────────────────────────────────────</span>
+<span class="com"># zdiff3 montre 3 blocs : HEAD / base / autre branche</span>
+<span class="com"># ⚠️ en REBASE : ours = main, theirs = TES commits (inversion !)</span>
+git checkout --ours   fichier          <span class="com"># tout prendre d'un côté</span>
+git checkout --theirs fichier
+git checkout -m fichier                <span class="com"># restaurer les marqueurs, recommencer</span>
+
+<span class="com"># ── Lockfile (jamais à la main !) ─────────────────────────</span>
+git checkout --ours pnpm-lock.yaml && pnpm install
+git add pnpm-lock.yaml
+
+<span class="com"># ── Finir ou fuir ─────────────────────────────────────────</span>
+pnpm typecheck && pnpm test            <span class="com"># AVANT de continuer</span>
+git add . && git rebase --continue
+git merge --abort | git rebase --abort <span class="com"># retour à l'état d'avant</span>
+
+git config --global rerere.enabled true   <span class="com"># mémoriser les résolutions</span></code></pre>
+
+  <h3>Cheat sheet 5 — Setup express d'une nouvelle machine</h3>
+  <div class="filebar">aide-mémoire — vingt minutes, une fois (chapitres 1 et 2)</div>
+  <pre><code>winget install Git.Git GitHub.cli      <span class="com"># (brew / apt selon l'OS)</span>
+
+git config --global user.name  "Zizou"
+git config --global user.email "zizou@exemple.tn"
+git config --global init.defaultBranch main
+git config --global pull.rebase true
+git config --global core.editor "code --wait"
+git config --global core.autocrlf true          <span class="com"># Windows uniquement</span>
+git config --global merge.conflictStyle zdiff3
+git config --global rerere.enabled true
+git config --global alias.pushf "push --force-with-lease"
+
+ssh-keygen -t ed25519 -C "zizou@exemple.tn"     <span class="com"># clé → GitHub Settings</span>
+ssh -T git@github.com                           <span class="com"># vérifier</span>
+gh auth login                                   <span class="com"># brancher le CLI</span>
+
+<span class="com"># VS Code : extensions GitLens + GitHub Pull Requests</span>
+<span class="com"># settings : git.autofetch = true</span></code></pre>
+
+  <h3>Remarques finales</h3>
+  <p>Trois remarques pour finir. <strong>Un</strong> : rien de tout cela ne se mémorise en lisant — ça s'installe en pratiquant. Tes projets solo (chapitre 3) sont ton dojo : ruleset, CI, PR à toi-même, squash. Le jour du premier jour en équipe, le workflow sera déjà dans tes doigts. <strong>Deux</strong> : quand un outil te surprend — un bouton VS Code, un refus de push, un merge inattendu — ne contourne pas : comprends. Chaque surprise élucidée est un étage de plus dans ton modèle mental, et c'est ce modèle, pas la mémorisation des commandes, qui distingue les développeurs à l'aise avec Git. <strong>Trois</strong> : les règles de ce cours (frontière sacrée, petites PR, revert plutôt que reset) existent parce que des équipes se sont brûlées avant toi — respecte-les d'abord, tu comprendras leurs exceptions ensuite.</p>
+
+<div class="callout tip">
+    <span class="label">🎓 Le mot de la fin</span>
+    <p>Si tu ne devais garder que quatre réflexes : <strong>des PR petites avec des descriptions qui aident le reviewer</strong> ; <strong>la frontière sacrée</strong> — réécris ton historique local autant que tu veux, ne touche jamais à l'historique partagé ; <strong>traite la review comme une conversation</strong>, pas comme un examen ; et <strong>fais confiance aux garde-fous</strong> — rulesets, CI, revert — plutôt qu'à ta vigilance seule, car c'est exactement pour ça que les équipes seniors les ont construits.</p>
+    <p>GitHub n'est pas un outil de plus dans ta stack : c'est le lieu où ta façon de travailler devient visible. Soigne-la comme tu soignes ton code.</p>
+    <p style="margin-top:14px;font-weight:700;color:var(--indigo-d);">Bon code ! 🚀</p>
+  </div>
+
+  <a class="totop" href="#sommaire">Retour au sommaire</a>
+</section>
+
+
+</div><!-- /.wrap -->
+
+<footer class="foot">
+  <p><strong>GitHub en équipe — Le guide du terrain</strong></p>
+  <p>20 chapitres · niveau intermédiaire · à jour pour juillet 2026 (rulesets, checkout v7, merge queue)</p>
+  <p style="margin-top:10px;color:#64748b;">Bon code !</p>
+</footer>
+
+</body>
+</html>
